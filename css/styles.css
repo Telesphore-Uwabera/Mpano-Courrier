@@ -1,13 +1,13 @@
 /* General Reset */
 body {
   margin: 0;
-  font-family: 'Arial', sans-serif;
+  font-family: "Arial", sans-serif;
 }
 
 /* Hero Section */
 .hero {
   height: 80vh; /* Full viewport height for the hero */
-  background-image: url('../images/hero-bg.jpg'); /* Adjust this path as per your folder structure */
+  background-image: url("../images/hero-bg.jpg"); /* Adjust this path as per your folder structure */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -15,7 +15,7 @@ body {
 }
 .hero1 {
   height: 80vh; /* Full viewport height for the hero */
-  background-image: url('../images/service.jpg'); /* Adjust this path as per your folder structure */
+  background-image: url("../images/service.jpg"); /* Adjust this path as per your folder structure */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -23,7 +23,7 @@ body {
 }
 .hero2 {
   height: 80vh; /* Full viewport height for the hero */
-  background-image: url('../images/corporate.jpg'); /* Adjust this path as per your folder structure */
+  background-image: url("../images/corporate.jpg"); /* Adjust this path as per your folder structure */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -31,7 +31,7 @@ body {
 }
 .hero3 {
   height: 80vh; /* Full viewport height for the hero */
-  background-image: url('../images/faqs.jpg'); /* Adjust this path as per your folder structure */
+  background-image: url("../images/faqs.jpg"); /* Adjust this path as per your folder structure */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -64,7 +64,7 @@ body {
 }
 
 .nav-link:hover {
-  color: #007BFF !important;
+  color: #007bff !important;
 }
 /* About Us Section */
 #about-us {
@@ -214,6 +214,7 @@ body {
   color: #fff;
   font-family: "Arial", sans-serif;
   font-size: 14px;
+  margin-top: 20px;
 }
 
 .footer-logo {
@@ -275,7 +276,8 @@ label {
   margin-bottom: 5px;
 }
 
-input, textarea {
+input,
+textarea {
   width: 100%;
   padding: 10px;
   font-size: 16px;
@@ -292,7 +294,7 @@ textarea {
 }
 
 button {
-  background-color: #4CAF50;
+  background-color: #4caf50;
   color: white;
   padding: 10px 20px;
   border: none;
@@ -309,5 +311,5 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]:checked {
-  background-color: #4CAF50;
+  background-color: #4caf50;
 }
