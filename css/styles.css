@@ -4,6 +4,14 @@ body {
   font-family: "Arial", sans-serif;
 }
 
+.gallery-item img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
 /* Hero Section */
 .hero {
   height: 80vh; /* Full viewport height for the hero */
@@ -32,6 +40,30 @@ body {
 .hero3 {
   height: 80vh; /* Full viewport height for the hero */
   background-image: url("../images/faqs.jpg"); /* Adjust this path as per your folder structure */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+.hero4 {
+  height: 80vh; /* Full viewport height for the hero */
+  background-image: url("../images/gasabo1.jpg"); /* Adjust this path as per your folder structure */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+.hero5 {
+  height: 80vh; /* Full viewport height for the hero */
+  background-image: url("../images/kicukiro1.jpg"); /* Adjust this path as per your folder structure */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+.hero6 {
+  height: 80vh; /* Full viewport height for the hero */
+  background-image: url("../images/nyarugenge.jpg"); /* Adjust this path as per your folder structure */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -214,7 +246,6 @@ body {
   color: #fff;
   font-family: "Arial", sans-serif;
   font-size: 14px;
-  margin-top: 20px;
 }
 
 .footer-logo {
@@ -312,4 +343,31 @@ input[type="checkbox"] {
 
 input[type="checkbox"]:checked {
   background-color: #4caf50;
+}
+.contact-info-bar {
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+.contact-info-bar i {
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+.contact-info-bar span {
+  font-weight: 500;
+}
+
+.contact-info-bar .row > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .contact-info-bar .row > div {
+    flex-direction: column;
+    text-align: center;
+  }
 }

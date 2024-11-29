@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" type="image/png" href="images/logo.png">
-        <title>Mpano Courier And Relocation Services</title>
+        <title>About us - Mpano Courier And Relocation Services</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -33,6 +33,7 @@
               </button>
               <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="index">Home</a></li>
                   <li class="nav-item"><a class="nav-link" href="services">Services</a></li>
                   <li class="nav-item dropdown">
                     <a 
@@ -60,6 +61,44 @@
               </div>
             </div>
           </header>
+          <section class="contact-info-bar bg-light py-2">
+            <div class="container">
+              <div class="row text-center align-items-center">
+                <!-- Location -->
+                <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                  <i class="fas fa-map-marker-alt text-success me-2"></i>
+                  <span>Nyamirambo, KN2 Ave</span>
+                </div>
+          
+                <!-- Social Media -->
+<div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+  <a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank" class="text-decoration-none">
+    <i class="fab fa-facebook text-primary me-2"></i>
+  </a>
+  <a href="https://www.instagram.com/mpanoservices?igsh=MXMwdW5uY2lwbmtjbA==" target="_blank" class="text-decoration-none">
+    <i class="fab fa-instagram text-danger me-2"></i>
+  </a>
+  <a href="https://wa.me/250791176705" target="_blank" class="text-decoration-none">
+    <i class="fab fa-whatsapp text-success me-2"></i>
+  </a>
+  <span>Mpano Services</span>
+</div>
+
+          
+                <!-- Phone Numbers -->
+                <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                  <i class="fas fa-phone-alt text-success me-2"></i>
+                  <span>0780620735, 0791176705</span>
+                </div>
+          
+                <!-- Email -->
+                <div class="col-md-3 col-sm-6">
+                  <i class="fas fa-envelope text-danger me-2"></i>
+                  <span>mpanocourrierandrelocationserv@gmail.com</span>
+                </div>
+              </div>
+            </div>
+          </section>     
            <!-- Hero Section -->
         <section class="hero1 d-flex align-items-center text-center text-white">
             <div class="container">
@@ -172,7 +211,7 @@
   </section>
   
   <!-- Membership Section -->
-  <section id="membership" class="py-5" style="background-color: #688a68;">
+  <section id="membership" class="py-5" style="background-color: white;">
     <div class="container text-center">
       <h3 class="text-success fw-bold mb-4">Our Membership Organizations</h3>
       <p class="mb-4">Mpano Courier and Relocation Services is proudly associated with globally recognized institutions, ensuring the highest standards in our service delivery.</p>
@@ -185,22 +224,25 @@
   </section>
   
   <footer class="footer bg-success text-white py-4">
-    <div class="container text-center">
+    <div class="container">
       <!-- Logo Section -->
       <div class="row align-items-center mb-3">
-        <div class="col-md-4">
-          <img src="images/logo.png" alt="Mpano Courier and Relocation Services Logo" class="footer-logo mb-2" style="max-width: 50px; height: ;">
+        <div class="col-md-4 text-center">
+          <img src="images/logo.png" alt="Mpano Courier and Relocation Services Logo" class="footer-logo mb-2" style="max-width: 50px;">
         </div>
-        <div class="col-md-4">
+        <div class="col-md-4 text-center">
           <h5 class="mb-0">2 Years in Service</h5>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-4 text-center">
           <h6 class="mb-2">Follow Us</h6>
           <a href="https://www.facebook.com" class="text-white mx-2" target="_blank" title="Facebook">
             <i class="fab fa-facebook-f"></i>
           </a>
           <a href="https://www.twitter.com" class="text-white mx-2" target="_blank" title="X">
             <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://www.linkedin.com" class="text-white mx-2" target="_blank" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
           </a>
           <a href="https://www.instagram.com" class="text-white mx-2" target="_blank" title="Instagram">
             <i class="fab fa-instagram"></i>
@@ -211,8 +253,26 @@
       <!-- Divider Line -->
       <hr class="border-white my-3">
   
+      <!-- Contact Details -->
+      <div class="row text-center mb-3">
+        <div class="col-md-6">
+          <h6 class="fw-bold">Location:</h6>
+          <p>Nyamirambo, KN2 Ave</p>
+        </div>
+        <div class="col-md-6">
+          <h6 class="fw-bold">Contact:</h6>
+          <p>
+            <a href="tel:+250780620735" class="text-white text-decoration-none">+250 780 620 735</a>, 
+            <a href="tel:+250791176705" class="text-white text-decoration-none">+250 791 176 705</a>
+          </p>
+          <p>
+            <a href="mailto:mpanocourrierandrelocationserv@gmail.com" class="text-white text-decoration-none">mpanocourrierandrelocationserv@gmail.com</a>
+          </p>
+        </div>
+      </div>
+  
       <!-- Links Section -->
-      <div class="row text-center">
+      <div class="row text-center mb-3">
         <div class="col-md-6">
           <a href="contact" class="text-white text-decoration-none">Contact Us</a>
         </div>
@@ -222,11 +282,33 @@
       </div>
   
       <!-- Bottom Text -->
-      <p class="mt-3 mb-0 small">&copy; 2024 Mpano Courier and Relocation Services. All Rights Reserved.</p>
+      <p class="mt-3 mb-0 small text-center">&copy; 2024 Mpano Courier and Relocation Services. All Rights Reserved.</p>
     </div>
   </footer>
   
-
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-      </body>      
-</html>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script>
+    // Function to animate the counter increment
+    const counters = document.querySelectorAll('.counter');
+  
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target'); // Get target number
+        const count = +counter.innerText; // Current value
+        const increment = target / 100; // Adjust speed
+  
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 120); // Adjust speed (ms)
+        } else {
+          counter.innerText = target; // Ensure it ends at the target
+        }
+      };
+  
+      updateCount();
+    });
+  </script>    
+  </body>
+  </html>
+  

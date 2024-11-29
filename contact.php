@@ -91,6 +91,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               </button>
               <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="index">Home</a></li>
                   <li class="nav-item"><a class="nav-link" href="services">Services</a></li>
                   <li class="nav-item dropdown">
                     <a 
@@ -117,62 +118,151 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </ul>
               </div>
             </div>
+            <style>
+              .form-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.grid-layout .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-layout .full-width {
+  grid-column: span 2;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+textarea {
+  resize: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-layout .full-width {
+    grid-column: span 1;
+  }
+}
+            </style>
           </header>
+          <section class="contact-info-bar bg-light py-2">
+            <div class="container">
+              <div class="row text-center align-items-center">
+                <!-- Location -->
+                <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                  <i class="fas fa-map-marker-alt text-success me-2"></i>
+                  <span>Nyamirambo, KN2 Ave</span>
+                </div>
+          
+                <!-- Social Media -->
+<div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+  <a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank" class="text-decoration-none">
+    <i class="fab fa-facebook text-primary me-2"></i>
+  </a>
+  <a href="https://www.instagram.com/mpanoservices?igsh=MXMwdW5uY2lwbmtjbA==" target="_blank" class="text-decoration-none">
+    <i class="fab fa-instagram text-danger me-2"></i>
+  </a>
+  <a href="https://wa.me/250791176705" target="_blank" class="text-decoration-none">
+    <i class="fab fa-whatsapp text-success me-2"></i>
+  </a>
+  <span>Mpano Services</span>
+</div>
+
+          
+                <!-- Phone Numbers -->
+                <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                  <i class="fas fa-phone-alt text-success me-2"></i>
+                  <span>0780620735, 0791176705</span>
+                </div>
+          
+                <!-- Email -->
+                <div class="col-md-3 col-sm-6">
+                  <i class="fas fa-envelope text-danger me-2"></i>
+                  <span>mpanocourrierandrelocationserv@gmail.com</span>
+                </div>
+              </div>
+            </div>
+          </section>     
            <!-- Hero Section -->
         <section class="hero4 d-flex align-items-center text-center text-black">
           <div class="container">
             <h1 class="display-4 fw-bold">Contact us</h1>
           </div>          
           </section>
-          <section class="form-section">
+          <section class="form-section py-5 bg-light">
+  <div class="container">
+    <div class="row">
+      <!-- Form Section -->
+      <div class="col-lg-12">
+        <div class="form-container p-4 bg-white rounded shadow-sm">
+          <h2 class="text-center fw-bold text-success mb-4">Contact Us</h2>
           <form action="" method="POST" enctype="multipart/form-data">
-            <div class="form-row">
+            <div class="grid-layout">
+              <!-- Row 1 -->
+              <div class="form-group">
                 <label for="name">Name *</label>
-                <input type="text" id="name" name="name" required>
-            </div>
-
-            <div class="form-row">
+                <input type="text" id="name" name="name" class="form-control" required>
+              </div>
+              <div class="form-group">
                 <label for="email">Email *</label>
-                <input type="email" id="email" name="email" required>
-            </div>
+                <input type="email" id="email" name="email" class="form-control" required>
+              </div>
 
-            <div class="form-row">
-                <label for="phone">Phone *</label>
-                <input type="tel" id="phone" name="phone" required>
-            </div>
-
-            <div class="form-row">
+              <!-- Row 2 -->
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" class="form-control">
+              </div>
+              <div class="form-group">
                 <label for="company">Company</label>
-                <input type="text" id="company" name="company" required>
-            </div>
+                <input type="text" id="company" name="company" class="form-control">
+              </div>
 
-            <div class="form-row">
-                <label for="moving-to">Moving to *</label>
-                <input type="text" id="moving-to" name="movingTo" required>
-            </div>
+              <!-- Row 3 -->
+              <div class="form-group">
+                <label for="moving-to">Moving from *</label>
+                <input type="text" id="moving-to" name="movingTo" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="moving-from">Moving to *</label>
+                <input type="text" id="moving-from" name="movingFrom" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="moving-date">Moving date</label>
+                <input type="date" id="moving-date" name="movingDate" class="form-control">
+              </div>
 
-            <div class="form-row">
-                <label for="moving-from">Moving from *</label>
-                <input type="text" id="moving-from" name="movingFrom" required>
-            </div>
-
-            <div class="form-control">
-                <label for="moving-date">Moving date *</label>
-                <input type="date" id="moving-date" name="movingDate" class="form-control" required>
-            </div>
-
-            <div class="form-row">
+              <!-- Row 4 -->
+              <div class="form-group full-width">
                 <label for="message">Message *</label>
-                <textarea id="message" name="message" required></textarea>
-            </div>  
-
-            <div class="form-row">
-                <button type="submit" name="submit">Submit</button>
+                <textarea id="message" name="message" class="form-control" rows="4" required></textarea>
+              </div>
             </div>
-        </form>
-
-
-          </section>
+            <!-- Submit Button -->
+            <div class="form-group text-center mt-4">
+              <button type="submit" class="btn btn-success w-100" name="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
           <footer class="footer bg-success text-white py-4">
             <div class="container text-center">
               <!-- Logo Section -->

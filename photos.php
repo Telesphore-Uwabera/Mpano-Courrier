@@ -40,6 +40,7 @@ include('admin-panel/includes/config.php');
               </button>
               <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="index">Home</a></li>
                   <li class="nav-item"><a class="nav-link" href="services">Services</a></li>
                   <li class="nav-item dropdown">
                     <a 
@@ -67,43 +68,82 @@ include('admin-panel/includes/config.php');
               </div>
             </div>
         </header>
-        <section>
-            <div class="container bg-light py-5">
-                <div class="text-center mb-4">
-                    <h3 class="text-dark display-6">Photo Gallery</h3>
-                    <h4 class="text-muted">Our Recent Works</h4>
-                </div>
+        <section class="contact-info-bar bg-light py-2">
+          <div class="container">
+            <div class="row text-center align-items-center">
+              <!-- Location -->
+              <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                <i class="fas fa-map-marker-alt text-success me-2"></i>
+                <span>Nyamirambo, KN2 Ave</span>
+              </div>
         
-                <!-- Photo Gallery -->
-                <div id="photo-gallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                <?php
-    // Query to select images from the gallery table
-    $sql = "SELECT id, caption, image_path FROM gallery";
-    $result = $conn->query($sql);
+              <!-- Social Media -->
+<div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+  <a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank" class="text-decoration-none">
+    <i class="fab fa-facebook text-primary me-2"></i>
+  </a>
+  <a href="https://www.instagram.com/mpanoservices?igsh=MXMwdW5uY2lwbmtjbA==" target="_blank" class="text-decoration-none">
+    <i class="fab fa-instagram text-danger me-2"></i>
+  </a>
+  <a href="https://wa.me/250791176705" target="_blank" class="text-decoration-none">
+    <i class="fab fa-whatsapp text-success me-2"></i>
+  </a>
+  <span>Mpano Services</span>
+</div>
 
-    // Check if any rows are returned
-    if ($result->num_rows > 0) {
-        // Loop through each image
-        while ($row = $result->fetch_assoc()) {
-            $caption = htmlspecialchars($row['caption']); 
-            $imagePath = 'admin-panel/' . htmlspecialchars($row['image_path']);
-            
-            echo '
-            <div class="gallery-item">
-                <img src="' . $imagePath . '" alt="' . $caption . '" class="w-full h-auto object-cover">
-                <p class="text-center mt-2">' . $caption . '</p>
-            </div>';
-        }
-    } else {
-        echo '<p>No images found in the gallery.</p>';
-    }
-
-    // Close the database connection
-    $conn->close();
-    ?>
-                </div>
+        
+              <!-- Phone Numbers -->
+              <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                <i class="fas fa-phone-alt text-success me-2"></i>
+                <span>0780620735, 0791176705</span>
+              </div>
+        
+              <!-- Email -->
+              <div class="col-md-3 col-sm-6">
+                <i class="fas fa-envelope text-danger me-2"></i>
+                <span>mpanocourrierandrelocationserv@gmail.com</span>
+              </div>
             </div>
-        </section>
+          </div>
+        </section>    
+        <section>
+        <div class="container bg-light py-5">
+    <div class="text-center mb-4">
+        <h3 class="text-dark display-6">Photo Gallery</h3>
+        <h4 class="text-muted">Our Recent Works</h4>
+    </div>
+
+    <!-- Photo Gallery -->
+    <div id="photo-gallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <?php
+        // Query to select images from the gallery table
+        $sql = "SELECT id, caption, image_path FROM gallery";
+        $result = $conn->query($sql);
+
+        // Check if any rows are returned
+        if ($result->num_rows > 0) {
+            // Loop through each image
+            while ($row = $result->fetch_assoc()) {
+                $caption = htmlspecialchars($row['caption']); 
+                $imagePath = 'admin-panel/' . htmlspecialchars($row['image_path']);
+                
+                echo '
+                <div class="gallery-item">
+                    <img src="' . $imagePath . '" alt="' . $caption . '" class="w-32 h-32 object-cover mx-auto">
+                    <p class="text-center mt-2">' . $caption . '</p>
+                </div>';
+            }
+        } else {
+            echo '<p>No images found in the gallery.</p>';
+        }
+
+        // Close the database connection
+        $conn->close();
+        ?>
+    </div>
+</div>
+</section>
+
         
         <footer class="footer bg-success text-white py-4">
             <div class="container text-center">
