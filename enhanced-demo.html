@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mpano Services - Enhanced Navigation & Footer Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .feature-showcase {
+            padding: 60px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #198754, #007bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .demo-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        .image-demo {
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .image-demo img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+        .image-demo:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Navigation Bar -->
+    <header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm animate-on-scroll">
+        <div class="container">
+            <a class="navbar-brand hover-scale" href="#">
+                <img src="images/logo.png" alt="Mpano Logo" height="55" class="image-animated">
+                <span class="ms-2">Mpano Services</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item nav-item-animated">
+                        <a class="nav-link nav-link-animated active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item nav-item-animated">
+                        <a class="nav-link nav-link-animated" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item dropdown nav-item-animated">
+                        <a class="nav-link dropdown-toggle nav-link-animated" href="#" id="networkDropdown" role="button" data-bs-toggle="dropdown">
+                            Our Network
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#gasabo">Gasabo</a></li>
+                            <li><a class="dropdown-item" href="#kicukiro">Kicukiro</a></li>
+                            <li><a class="dropdown-item" href="#nyarugenge">Nyarugenge</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item nav-item-animated">
+                        <a class="nav-link nav-link-animated" href="#about">About</a>
+                    </li>
+                    <li class="nav-item nav-item-animated">
+                        <a class="nav-link nav-link-animated" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Enhanced Contact Info Bar -->
+    <section class="contact-info-bar bg-light py-2 animate-on-scroll">
+        <div class="container">
+            <div class="row text-center align-items-center">
+                <div class="col-md-3 col-sm-6 mb-2 mb-md-0 hover-lift">
+                    <i class="fas fa-map-marker-alt text-success float-continuous"></i>
+                    <span>Nyamirambo, KN2 Ave</span>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 mb-2 mb-md-0 hover-lift">
+                    <a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-facebook text-primary float-continuous"></i>
+                    </a>
+                    <a href="https://www.instagram.com/mpanoservices" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-instagram text-danger float-continuous"></i>
+                    </a>
+                    <a href="https://wa.me/250791176705" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-whatsapp text-success float-continuous"></i>
+                    </a>
+                    <span>Mpano Services</span>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 mb-2 mb-md-0 hover-lift">
+                    <i class="fas fa-phone-alt text-success float-continuous"></i>
+                    <span>0780620735, 0791176705</span>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 hover-lift">
+                    <i class="fas fa-envelope text-danger float-continuous"></i>
+                    <span>mpanocourrierandrelocationserv@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero d-flex align-items-center text-center text-white animate-on-scroll" style="height: 70vh; background: linear-gradient(135deg, #198754, #007bff);">
+        <div class="container">
+            <h1 class="display-4 fw-bold animate-on-scroll animate-delay-1">Enhanced Navigation & Footer</h1>
+            <p class="lead animate-on-scroll animate-delay-2">
+                Premium design with smooth animations, enhanced aesthetics, and optimized performance
+            </p>
+        </div>
+    </section>
+
+    <!-- Navigation Features Showcase -->
+    <section class="feature-showcase">
+        <div class="container">
+            <h2 class="text-center mb-5 animate-on-scroll">Navigation Features</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4>Premium Design</h4>
+                        <p>Glassmorphism effect with backdrop blur, gradient backgrounds, and smooth shadows</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h4>Smooth Animations</h4>
+                        <p>Hover effects, smooth transitions, and interactive elements that respond to user actions</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>Mobile Optimized</h4>
+                        <p>Responsive design with enhanced mobile navigation and touch-friendly interactions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Optimization Demo -->
+    <section class="demo-section">
+        <div class="container">
+            <h2 class="text-center mb-5 animate-on-scroll">Image Optimization Features</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h4>Lazy Loading</h4>
+                        <p>Images load only when they come into view, improving page performance</p>
+                        <div class="image-demo">
+                            <img src="images/service.jpg" alt="Service" class="image-animated">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h4>Loading States</h4>
+                        <p>Smooth loading animations and placeholder states for better user experience</p>
+                        <div class="image-demo">
+                            <img src="images/corporate.jpg" alt="Corporate" class="image-animated">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h5>Hover Effects</h5>
+                        <div class="image-demo image-hover-zoom">
+                            <img src="images/faqs.jpg" alt="FAQs" class="image-animated">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h5>Caption Overlay</h5>
+                        <div class="image-demo image-caption" data-caption="Beautiful image with caption overlay">
+                            <img src="images/gasabo1.jpg" alt="Gasabo" class="image-animated">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <h5>Scale Animation</h5>
+                        <div class="image-demo">
+                            <img src="images/kicukiro1.jpg" alt="Kicukiro" class="image-animated hover-scale">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Features Showcase -->
+    <section class="feature-showcase bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 animate-on-scroll">Footer Features</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-gradient"></i>
+                        </div>
+                        <h4>Gradient Background</h4>
+                        <p>Beautiful gradient from dark green to teal with subtle pattern overlay</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-icons"></i>
+                        </div>
+                        <h4>Enhanced Icons</h4>
+                        <p>Social media icons with glassmorphism effect and hover animations</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sparkles"></i>
+                        </div>
+                        <h4>Interactive Elements</h4>
+                        <p>Hover effects, smooth transitions, and engaging user interactions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5" style="background-color: #98c396;">
+        <div class="container">
+            <h2 class="text-center text-success fw-bold mb-4 animate-on-scroll">Our Services - Horizontal Carousel</h2>
+            
+            <!-- Services Carousel Container -->
+            <div class="services-carousel-container">
+                <div class="services-carousel">
+                    <div class="services-track">
+                        <!-- Service Item 1 -->
+                        <div class="service-item">
+                            <div class="card border-0 card-animated hover-lift service-card">
+                                <div class="service-image-container">
+                                    <img src="images/national-relocation.jpg" class="card-img-top service-image" alt="National Relocation">
+                                </div>
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-success mb-2">National Relocation</h5>
+                                    <p class="text-muted small">Professional nationwide moving services</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Item 2 -->
+                        <div class="service-item">
+                            <div class="card border-0 card-animated hover-lift service-card">
+                                <div class="service-image-container">
+                                    <img src="images/local-move.jpg" class="card-img-top service-image" alt="Local Moves">
+                                </div>
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-success mb-2">Local Moves</h5>
+                                    <p class="text-muted small">Efficient local moving solutions</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Item 3 -->
+                        <div class="service-item">
+                            <div class="card border-0 card-animated hover-lift service-card">
+                                <div class="service-image-container">
+                                    <img src="images/packing.jpg" class="card-img-top service-image" alt="Packaging">
+                                </div>
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-success mb-2">Packaging</h5>
+                                    <p class="text-muted small">Expert packing and crating services</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Item 4 -->
+                        <div class="service-item">
+                            <div class="card border-0 card-animated hover-lift service-card">
+                                <div class="service-image-container">
+                                    <img src="images/pet-relocation.jpg" class="card-img-top service-image" alt="Pet Relocation">
+                                </div>
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-success mb-2">Pet Relocation</h5>
+                                    <p class="text-muted small">Safe and comfortable pet transport</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Item 5 -->
+                        <div class="service-item">
+                            <div class="card border-0 card-animated hover-lift service-card">
+                                <div class="service-image-container">
+                                    <img src="images/officemoves.jpg" class="card-img-top service-image" alt="Office Moves">
+                                </div>
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-success mb-2">Office Moves</h5>
+                                    <p class="text-muted small">Complete office relocation services</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Item 6 -->
+                        <div class="service-item">
+                            <div class="card border-0 card-animated hover-lift service-card">
+                                <div class="service-image-container">
+                                    <img src="images/shipping.jpg" class="card-img-top service-image" alt="International Shipping">
+                                </div>
+                                <div class="card-body text-center">
+                                    <h5 class="fw-bold text-success mb-2">International</h5>
+                                    <p class="text-muted small">Global shipping and relocation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Arrows -->
+                <button class="carousel-nav prev-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-nav next-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted">Use the navigation arrows or swipe to browse all services</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer - REARRANGED & BIGGER -->
+    <footer class="footer bg-success text-white py-4 footer-animated">
+        <div class="container">
+            <!-- Footer Header Section - Company Info -->
+            <div class="footer-header">
+                <img src="images/logo.png" alt="Mpano Logo" class="footer-logo image-animated hover-scale">
+                <h2 class="footer-company-name">Mpano Courier & Relocation</h2>
+                <p class="footer-tagline">Trusted partner for all your moving needs</p>
+                <div class="footer-years">2 Years in Service</div>
+            </div>
+
+            <!-- Footer Main Content - 3 Column Layout -->
+            <div class="footer-main">
+                <div class="row">
+                    <!-- Column 1: Services & Network -->
+                    <div class="col-lg-4 col-md-6 footer-column">
+                        <h5><i class="fas fa-cogs me-2"></i>Our Services</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-truck me-2"></i><a href="contact.php">Local Moves</a></li>
+                            <li><i class="fas fa-globe me-2"></i><a href="contact.php">National Relocation</a></li>
+                            <li><i class="fas fa-building me-2"></i><a href="contact.php">Office Moves</a></li>
+                            <li><i class="fas fa-paw me-2"></i><a href="contact.php">Pet Relocation</a></li>
+                            <li><i class="fas fa-box me-2"></i><a href="contact.php">Packaging</a></li>
+                        </ul>
+                        
+                        <h5 class="mt-4"><i class="fas fa-network-wired me-2"></i>Our Network</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-map-marker-alt me-2"></i><a href="gasabo.php">Gasabo District</a></li>
+                            <li><i class="fas fa-map-marker-alt me-2"></i><a href="kicukiro.php">Kicukiro District</a></li>
+                            <li><i class="fas fa-map-marker-alt me-2"></i><a href="nyarugenge.php">Nyarugenge District</a></li>
+                            <li><i class="fas fa-map-marker-alt me-2"></i><a href="provinces.php">Other Provinces</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: Company & Contact -->
+                    <div class="col-lg-4 col-md-6 footer-column">
+                        <h5><i class="fas fa-building me-2"></i>Company</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-info-circle me-2"></i><a href="#about">About Us</a></li>
+                            <li><i class="fas fa-comments me-2"></i><a href="#testimonials">Testimonials</a></li>
+                            <li><i class="fas fa-images me-2"></i><a href="photos.php">Photo Gallery</a></li>
+                            <li><i class="fas fa-question-circle me-2"></i><a href="faqs.php">FAQs</a></li>
+                            <li><i class="fas fa-handshake me-2"></i><a href="corporate.php">Corporate Services</a></li>
+                        </ul>
+                        
+                        <h5 class="mt-4"><i class="fas fa-address-book me-2"></i>Contact Info</h5>
+                        <div class="footer-contact-info">
+                            <p><i class="fas fa-map-marker-alt me-2"></i> Nyamirambo, KN2 Ave</p>
+                            <p><i class="fas fa-phone me-2"></i> +250 780 620 735</p>
+                            <p><i class="fas fa-phone me-2"></i> +250 791 176 705</p>
+                            <p><i class="fas fa-envelope me-2"></i> mpanocourrierandrelocationserv@gmail.com</p>
+                            <p><i class="fas fa-clock me-2"></i> Mon-Fri: 8AM-6PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Social & Quick Links -->
+                    <div class="col-lg-4 col-md-12 footer-column">
+                        <h5><i class="fas fa-share-alt me-2"></i>Follow Us</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-facebook-f me-2"></i><a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank">Facebook</a></li>
+                            <li><i class="fab fa-instagram me-2"></i><a href="https://www.instagram.com/mpanoservices" target="_blank">Instagram</a></li>
+                            <li><i class="fab fa-whatsapp me-2"></i><a href="https://wa.me/250791176705" target="_blank">WhatsApp</a></li>
+                        </ul>
+                        
+                        <h5 class="mt-4"><i class="fas fa-link me-2"></i>Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-file-contract me-2"></i><a href="#terms">Terms & Conditions</a></li>
+                            <li><i class="fas fa-shield-alt me-2"></i><a href="#privacy">Privacy Policy</a></li>
+                            <li><i class="fas fa-users me-2"></i><a href="#partners">Partners</a></li>
+                            <li><i class="fas fa-calendar-alt me-2"></i><a href="#careers">Careers</a></li>
+                        </ul>
+                        
+                        <div class="footer-newsletter mt-4">
+                            <h6><i class="fas fa-envelope-open me-2"></i>Newsletter</h6>
+                            <p class="small">Stay updated with our latest services and offers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Divider -->
+            <hr>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><a href="#contact">Contact Us</a> | <a href="#terms">Terms & Conditions</a> | <a href="#privacy">Privacy Policy</a></p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p><a href="#corporate">Corporate Services</a> | <a href="#partners">Partners</a></p>
+                    </div>
+                </div>
+                <small>&copy; 2024 Mpano Courier and Relocation Services. All Rights Reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+    
+    <script>
+        // Demo-specific interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add active class to current nav item
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Scroll effect for navbar
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
