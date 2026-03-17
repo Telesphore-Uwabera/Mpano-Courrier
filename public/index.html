@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mpano Courier & Relocation Services - Rwanda's premier moving and courier company. Professional, reliable, and fully insured services across all provinces.">
+    <meta property="og:title" content="Mpano Courier & Relocation Services">
+    <meta property="og:description" content="Experience the gold standard in courier and relocation services across Rwanda.">
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>Mpano Courier & Relocation Services | Rwanda's Premier Moving Company</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader">
+    <div class="preloader-inner">
+        <picture><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Mpano Logo" class="preloader-logo"></picture>
+        <div class="preloader-bar"><div class="preloader-fill"></div></div>
+        <p class="preloader-text">Loading Excellence...</p>
+    </div>
+</div>
+
+<!-- ===== CURSOR ===== -->
+<div id="cursor-dot"></div>
+<div id="cursor-outline"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+    <div class="nav-container">
+        <a href="#hero" class="nav-brand">
+            <picture><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Mpano Logo" class="nav-logo"></picture>
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
+            <li><a href="#network" class="nav-link" data-section="network">Network</a></li>
+            <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+            <li><a href="#faqs" class="nav-link" data-section="faqs">FAQs</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            <li><a href="#contact" class="nav-cta">Get Quote <i class="fas fa-arrow-right"></i></a></li>
+        </ul>
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section id="hero" class="hero-section">
+    <div class="hero-bg-video">
+        <div class="hero-particles" id="particles-container"></div>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-bg-image" style="background-image: url('images/hero-bg.webp')"></div>
+
+    <div class="hero-content-wrap">
+        <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Established 2023 · Rwanda's Premier Movers</span>
+        </div>
+        <h1 class="hero-title">
+            <span class="hero-line">We Move</span>
+            <span class="hero-line hero-accent">For You!</span>
+        </h1>
+        <p class="hero-subtitle">
+            Experience the gold standard in courier & relocation services across Rwanda.
+            Professional, reliable, and handled with care.
+        </p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn-primary-hero magnetic-btn">
+                <span>Get Free Quote</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#services" class="btn-ghost-hero magnetic-btn">
+                <i class="fas fa-play-circle"></i>
+                <span>Our Services</span>
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="stat-num" data-count="50">0</span><span>+</span>
+                <span class="stat-label">Happy Clients</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="stat-num" data-count="5">0</span>
+                <span class="stat-label">Provinces Covered</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="stat-num" data-count="2">0</span><span>+</span>
+                <span class="stat-label">Years of Excellence</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll-hint">
+        <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll to explore</span>
+    </div>
+</section>
+
+<!-- ===== TICKER BAR ===== -->
+<div class="ticker-wrap">
+    <div class="ticker">
+        <span><i class="fas fa-truck-loading"></i> Professional Relocation</span>
+        <span><i class="fas fa-box"></i> Expert Packaging</span>
+        <span><i class="fas fa-shipping-fast"></i> Express Delivery</span>
+        <span><i class="fas fa-warehouse"></i> Safe Storage</span>
+        <span><i class="fas fa-shield-alt"></i> Fully Insured</span>
+        <span><i class="fas fa-hand-holding-heart"></i> Handled with Care</span>
+        <!-- Duplicated for smooth loop -->
+        <span><i class="fas fa-truck-loading"></i> Professional Relocation</span>
+        <span><i class="fas fa-box"></i> Expert Packaging</span>
+        <span><i class="fas fa-shipping-fast"></i> Express Delivery</span>
+        <span><i class="fas fa-warehouse"></i> Safe Storage</span>
+        <span><i class="fas fa-shield-alt"></i> Fully Insured</span>
+        <span><i class="fas fa-hand-holding-heart"></i> Handled with Care</span>
+    </div>
+</div>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="section about-section">
+    <div class="container">
+        <div class="section-header" data-reveal>
+            <span class="eyebrow-label">Our Story</span>
+            <h2 class="section-title">About <em>Mpano Services</em></h2>
+            <p class="section-subtitle">Setting the benchmark for moving services across Rwanda with professionalism and heart.</p>
+        </div>
+
+        <div class="about-grid">
+            <!-- Story Card -->
+            <div class="about-text-card" data-reveal data-reveal-delay="0.1">
+                <div class="card-accent-line"></div>
+                <h3>Professional Excellence</h3>
+                <p>With over 2 years of dedicated service across Rwanda, we've built a reputation for reliability and excellence in relocation and courier solutions. We serve businesses, aid organisations, agents, and private individuals with unparalleled dedication.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="feature-icon-sm"><i class="fas fa-shield-alt"></i></div>
+                        <span>Fully Insured</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feature-icon-sm"><i class="fas fa-clock"></i></div>
+                        <span>Punctual</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feature-icon-sm"><i class="fas fa-users"></i></div>
+                        <span>Expert Team</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coverage Card -->
+            <div class="about-coverage-card" data-reveal data-reveal-delay="0.2">
+                <div class="coverage-header">
+                    <div class="coverage-icon"><i class="fas fa-globe-africa"></i></div>
+                    <h3>National Coverage</h3>
+                </div>
+                <p>Our network spans every corner of Rwanda, ensuring your belongings reach their destination safely and on time, no matter the terrain.</p>
+                <div class="provinces-chips">
+                    <span class="chip">Kigali City</span>
+                    <span class="chip">Northern Province</span>
+                    <span class="chip">Southern Province</span>
+                    <span class="chip">Eastern Province</span>
+                    <span class="chip">Western Province</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card" data-reveal data-reveal-delay="0.1">
+                <i class="fas fa-bullseye stat-icon" aria-hidden="true"></i>
+                <h4>Our Mission</h4>
+                <p>Building lasting relationships through trust and reliability</p>
+            </div>
+            <div class="stat-card" data-reveal data-reveal-delay="0.2">
+                <i class="fas fa-award stat-icon golden" aria-hidden="true"></i>
+                <h4>Our Values</h4>
+                <p>Integrity, safety, and customer satisfaction above all</p>
+            </div>
+            <div class="stat-card highlight-card" data-reveal data-reveal-delay="0.3">
+                <div class="big-num" data-count="5">0</div>
+                <p>Provinces Covered</p>
+            </div>
+            <div class="stat-card highlight-card" data-reveal data-reveal-delay="0.4">
+                <div class="big-num" data-count="50">0</div><span class="plus-sign">+</span>
+                <p>Satisfied Clients</p>
+            </div>
+            <div class="stat-card highlight-card" data-reveal data-reveal-delay="0.5">
+                <div class="big-num">24<span>/7</span></div>
+                <p>Customer Support</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section id="why-us" class="section why-section">
+    <div class="section-bg-pattern"></div>
+    <div class="container">
+        <div class="section-header" data-reveal>
+            <span class="eyebrow-label">Why Mpano</span>
+            <h2 class="section-title">The <em>Difference</em> We Make</h2>
+            <p class="section-subtitle">Experience the intersection of technology and professional care.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card" data-reveal data-reveal-delay="0.1">
+                <div class="why-icon-wrap emerald">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Fully Insured</h3>
+                <p>Complete safety guarantee and insurance coverage for every single item we handle. Your peace of mind is our priority.</p>
+                <div class="why-card-footer">
+                    <span class="learn-chip">Trusted Protection</span>
+                </div>
+            </div>
+            <div class="why-card featured" data-reveal data-reveal-delay="0.2">
+                <div class="why-featured-badge">Most Popular</div>
+                <div class="why-icon-wrap gold">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>On-Time Service</h3>
+                <p>Punctuality is our hallmark. We respect your schedule with precise planning, real-time tracking and dedicated staff.</p>
+                <div class="why-card-footer">
+                    <span class="learn-chip">Zero Delays</span>
+                </div>
+            </div>
+            <div class="why-card" data-reveal data-reveal-delay="0.3">
+                <div class="why-icon-wrap blue">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Expert Team</h3>
+                <p>Highly trained professionals equipped with the best tools for the job. Every team member is vetted and skilled.</p>
+                <div class="why-card-footer">
+                    <span class="learn-chip">Certified Experts</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES SECTION ===== -->
+<section id="services" class="section services-section">
+    <div class="container">
+        <div class="section-header" data-reveal>
+            <span class="eyebrow-label">What We Offer</span>
+            <h2 class="section-title">Our <em>Services</em></h2>
+            <p class="section-subtitle">Comprehensive moving and courier solutions tailored to your needs.</p>
+        </div>
+
+
+        <!-- INFINITE SERVICES CAROUSEL -->
+        <div class="services-carousel-viewport" id="services-carousel">
+            <div class="services-carousel-track" id="services-track">
+                <!-- Set 1 -->
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/national-relocation.webp" alt="National Relocation" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-truck-moving"></i></div>
+                        <h3>National Relocation</h3>
+                        <p>Professional nationwide moving services covering all provinces of Rwanda.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/local-move.webp" alt="Local Moves" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-home"></i></div>
+                        <h3>Local Moves</h3>
+                        <p>Efficient, hassle-free local moving solutions within your city or district.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/packing.webp" alt="Packaging" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-box"></i></div>
+                        <h3>Expert Packaging</h3>
+                        <p>Professional packing and crating services to keep your items safe in transit.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/pet-relocation.webp" alt="Pet Relocation" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-dog"></i></div>
+                        <h3>Pet Relocation</h3>
+                        <p>Safe and comfortable pet transport — your furry family members deserve the best.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/officemoves.webp" alt="Office Moves" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-briefcase"></i></div>
+                        <h3>Office Moves</h3>
+                        <p>Complete office relocation services with minimal downtime for your business.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/shipping.webp" alt="International Shipping" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-ship"></i></div>
+                        <h3>International Shipping</h3>
+                        <p>Global shipping and relocation solutions to any destination worldwide.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <!-- Set 2 (clones for seamless loop) -->
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/national-relocation.webp" alt="National Relocation" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-truck"></i></div>
+                        <h3>National Relocation</h3>
+                        <p>Professional nationwide moving services covering all provinces of Rwanda.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/local-move.webp" alt="Local Moves" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-home"></i></div>
+                        <h3>Local Moves</h3>
+                        <p>Efficient, hassle-free local moving solutions within your city or district.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/packing.webp" alt="Packaging" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-box-open"></i></div>
+                        <h3>Expert Packaging</h3>
+                        <p>Professional packing and crating services to keep your items safe in transit.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/pet-relocation.webp" alt="Pet Relocation" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-paw"></i></div>
+                        <h3>Pet Relocation</h3>
+                        <p>Safe and comfortable pet transport — your furry family members deserve the best.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/officemoves.webp" alt="Office Moves" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-building"></i></div>
+                        <h3>Office Moves</h3>
+                        <p>Complete office relocation services with minimal downtime for your business.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img-wrap">
+                        <img src="images/shipping.webp" alt="International Shipping" loading="lazy" decoding="async" onerror="this.src='images/service.webp'">
+                        <div class="service-img-overlay"><a href="#contact" class="service-cta-btn"><i class="fas fa-arrow-right"></i> Get Quote</a></div>
+                    </div>
+                    <div class="service-body">
+                        <div class="service-icon-sm"><i class="fas fa-globe"></i></div>
+                        <h3>International Shipping</h3>
+                        <p>Global shipping and relocation solutions to any destination worldwide.</p>
+                        <a href="#contact" class="service-link">Enquire Now <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+<!-- ===== NETWORK SECTION ===== -->
+<section id="network" class="section network-section">
+    <div class="network-parallax-bg" style="background-image: url('images/about-us.webp')"></div>
+    <div class="network-overlay"></div>
+    <div class="container network-content">
+        <div class="section-header light" data-reveal>
+            <span class="eyebrow-label light">Our Reach</span>
+            <h2 class="section-title light">Our <em>Network</em></h2>
+            <p class="section-subtitle light">Trusted coverage across the entire nation.</p>
+        </div>
+        <div class="network-grid">
+            <div class="network-card" data-reveal data-reveal-delay="0.1">
+                <div class="network-card-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Trusted Colleagues</h3>
+                <p>Having worked across Rwanda nationally for over 2 years, we have a strong network of trusted colleagues and friends in the industry who share our standards.</p>
+            </div>
+            <div class="network-card" data-reveal data-reveal-delay="0.2">
+                <div class="network-card-icon"><i class="fas fa-award"></i></div>
+                <h3>National Standards</h3>
+                <p>Mpano Courier works to the highest national standards, bringing a wealth of experience and knowledge to the service of our valued clients every day.</p>
+            </div>
+            <div class="network-card" data-reveal data-reveal-delay="0.3">
+                <div class="network-card-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3>District Coverage</h3>
+                <p>Deep expertise in Gasabo, Kicukiro, and Nyarugenge districts — plus full national coverage to any corner of Rwanda's beautiful provinces.</p>
+            </div>
+        </div>
+
+        <!-- District Cards -->
+        <div class="district-showcase" data-reveal>
+            <div class="district-card" style="background-image: url('images/gasabo.webp')">
+                <div class="district-card-overlay">
+                    <h3>Gasabo District</h3>
+                    <p>Explore projects and developments shaping this bustling district.</p>
+                    <a href="#gallery" class="district-btn">Explore</a>
+                </div>
+            </div>
+            <div class="district-card" style="background-image: url('images/kicukiro.webp')">
+                <div class="district-card-overlay">
+                    <h3>Kicukiro District</h3>
+                    <p>Discover the latest from one of Rwanda's thriving communities.</p>
+                    <a href="#gallery" class="district-btn">Explore</a>
+                </div>
+            </div>
+            <div class="district-card" style="background-image: url('images/nyarugenge.webp')">
+                <div class="district-card-overlay">
+                    <h3>Nyarugenge District</h3>
+                    <p>Stay informed about innovations in the heart of Kigali.</p>
+                    <a href="#gallery" class="district-btn">Explore</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== GALLERY / PHOTOS SECTION ===== -->
+<section id="gallery" class="section gallery-section">
+    <div class="container">
+        <div class="section-header" data-reveal>
+            <span class="eyebrow-label">Visual Journey</span>
+            <h2 class="section-title">Our <em>Gallery</em></h2>
+            <p class="section-subtitle">Moments captured through our work across Rwanda.</p>
+        </div>
+        <!-- Gallery: 6 images, 3-2-1 layout (3 on mobile) -->
+        <div class="gallery-masonry" id="gallery-masonry">
+            <div class="gallery-item g-1" data-reveal>
+                <img src="images/national-relocation.webp" alt="Moving Truck" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='images/national-relocation.jpg'">
+                <div class="gallery-caption"><i class="fas fa-truck"></i> Professional Fleet</div>
+            </div>
+            <div class="gallery-item g-2" data-reveal data-reveal-delay="0.1">
+                <img src="images/packing.webp" alt="Packaging" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='images/packing.jpg'">
+                <div class="gallery-caption"><i class="fas fa-box"></i> Secure Packing</div>
+            </div>
+            <div class="gallery-item g-3" data-reveal data-reveal-delay="0.15">
+                <img src="images/local-move.webp" alt="Home relocation" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='images/local-move.jpg'">
+                <div class="gallery-caption"><i class="fas fa-home"></i> Home Relocation</div>
+            </div>
+            <div class="gallery-item g-4" data-reveal data-reveal-delay="0.2">
+                <img src="images/about-us.webp" alt="Kigali View" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='images/about-us.jpg'">
+                <div class="gallery-caption"><i class="fas fa-city"></i> Kigali Operations</div>
+            </div>
+            <div class="gallery-item g-5" data-reveal data-reveal-delay="0.25">
+                <img src="images/officemoves.webp" alt="Office relocation" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='images/officemoves.jpg'">
+                <div class="gallery-caption"><i class="fas fa-briefcase"></i> Corporate Relocation</div>
+            </div>
+            <div class="gallery-item g-6" data-reveal data-reveal-delay="0.3">
+                <img src="images/testimonial.webp" alt="Our Team" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='images/testimonial.jpg'">
+                <div class="gallery-caption"><i class="fas fa-users"></i> Our Dedicated Team</div>
+            </div>
+        </div>
+        <!-- Coming Soon Fallback (shown by JS if no images load) -->
+        <div class="gallery-coming-soon" id="gallery-coming-soon" style="display:none;">
+            <i class="fas fa-images"></i>
+            <h3>Gallery Coming Soon</h3>
+            <p>We are currently curating beautiful photos of our work across Rwanda. Check back soon!</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIAL SECTION ===== -->
+<section id="testimonials" class="section testimonials-section">
+    <div class="testimonial-bg" style="background-image: url('images/testimonial.webp')"></div>
+    <div class="testimonial-overlay"></div>
+    <div class="container testimonials-content">
+        <div class="section-header light" data-reveal>
+            <span class="eyebrow-label light">Social Proof</span>
+            <h2 class="section-title light">What Clients <em>Say</em></h2>
+        </div>
+        <div class="testimonials-slider">
+            <div class="testimonial-card active" data-reveal>
+                <div class="quote-mark">&ldquo;</div>
+                <p class="testimonial-text">Dear Mpano Courier And Relocation Services Group, we would like to thank you for all of your efforts. You are good at your job and you have done it well. Your team members were very efficient, friendly, and polite. It was a pleasure to work with them.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div>
+                        <strong>Satisfied Client</strong>
+                        <span>TopTech Company</span>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card" data-reveal>
+                <div class="quote-mark">&ldquo;</div>
+                <p class="testimonial-text">Mpano made our office move seamless and stress-free. Their team handled everything with incredible care and professionalism. I highly recommend their services to any business in Rwanda looking to relocate.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div>
+                        <strong>Business Owner</strong>
+                        <span>Kigali Enterprise</span>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card" data-reveal>
+                <div class="quote-mark">&ldquo;</div>
+                <p class="testimonial-text">The pet relocation service was exceptional. I was so worried about my dog's transport across provinces, but Mpano's team treated her like their own. Will definitely use their services again!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div>
+                        <strong>Pet Owner</strong>
+                        <span>Private Client</span>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-dots">
+            <span class="t-dot active" data-index="0"></span>
+            <span class="t-dot" data-index="1"></span>
+            <span class="t-dot" data-index="2"></span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQs SECTION ===== -->
+<section id="faqs" class="section faqs-section">
+    <div class="container">
+        <div class="section-header" data-reveal>
+            <span class="eyebrow-label">Got Questions?</span>
+            <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+            <p class="section-subtitle">Everything you need to know about our services.</p>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item" data-reveal data-reveal-delay="0.05">
+                <button class="faq-question" aria-expanded="false">
+                    <span>What areas does Mpano cover?</span>
+                    <div class="faq-chevron"><i class="fas fa-chevron-down"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <p>We cover all five provinces of Rwanda — Kigali City (including Gasabo, Kicukiro, and Nyarugenge districts), Northern Province, Southern Province, Eastern Province, and Western Province.</p>
+                </div>
+            </div>
+            <div class="faq-item" data-reveal data-reveal-delay="0.1">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Do you provide packing materials?</span>
+                    <div class="faq-chevron"><i class="fas fa-chevron-down"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes! We provide all necessary packing materials and our trained team handles the entire packing process with care to ensure your belongings are perfectly protected during transit.</p>
+                </div>
+            </div>
+            <div class="faq-item" data-reveal data-reveal-delay="0.15">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Are my belongings insured during transit?</span>
+                    <div class="faq-chevron"><i class="fas fa-chevron-down"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely. We provide comprehensive insurance coverage for all items in our care. Your belongings are fully protected from the moment we pick them up until safe delivery.</p>
+                </div>
+            </div>
+            <div class="faq-item" data-reveal data-reveal-delay="0.2">
+                <button class="faq-question" aria-expanded="false">
+                    <span>How do I get a quote?</span>
+                    <div class="faq-chevron"><i class="fas fa-chevron-down"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <p>Simply contact us via phone (0780620735 / 0791176705), WhatsApp, or fill out the contact form below. We'll provide a free, no-obligation quote within 24 hours.</p>
+                </div>
+            </div>
+            <div class="faq-item" data-reveal data-reveal-delay="0.25">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Do you handle office relocations?</span>
+                    <div class="faq-chevron"><i class="fas fa-chevron-down"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, we specialize in office moves and work to ensure minimal disruption to your operations. Our team plans the move meticulously to be completed within your timeline.</p>
+                </div>
+            </div>
+            <div class="faq-item" data-reveal data-reveal-delay="0.3">
+                <button class="faq-question" aria-expanded="false">
+                    <span>What about international shipping?</span>
+                    <div class="faq-chevron"><i class="fas fa-chevron-down"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <p>We offer international shipping and relocation services. Our team handles all the logistics, customs documentation, and coordination to ensure smooth international moves.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section id="contact" class="section contact-section">
+    <div class="contact-bg-deco"></div>
+    <div class="container">
+        <div class="section-header" data-reveal>
+            <span class="eyebrow-label">Get In Touch</span>
+            <h2 class="section-title">Contact <em>Us</em></h2>
+            <p class="section-subtitle">Ready to move? Get your free quote today — we're here 24/7.</p>
+        </div>
+        <div class="contact-grid">
+            <!-- Info Cards -->
+            <div class="contact-info">
+                <div class="contact-info-card" data-reveal data-reveal-delay="0.1">
+                    <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4>Visit Us</h4>
+                        <p>Nyamirambo, KN2 Ave<br>Kigali, Rwanda</p>
+                    </div>
+                </div>
+                <div class="contact-info-card" data-reveal data-reveal-delay="0.2">
+                    <div class="ci-icon phone"><i class="fas fa-phone-alt"></i></div>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p><a href="tel:+250780620735">0780 620 735</a><br><a href="tel:+250791176705">0791 176 705</a></p>
+                    </div>
+                </div>
+                <div class="contact-info-card" data-reveal data-reveal-delay="0.3">
+                    <div class="ci-icon email"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email Us</h4>
+                        <p><a href="mailto:mpanocourrierandrelocationserv@gmail.com">mpanocourrierandrelocationserv@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-socials" data-reveal data-reveal-delay="0.4">
+                    <h4>Follow Us</h4>
+                    <div class="footer-socials">
+                        <a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mpanoservices" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/250791176705" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form (Netlify form detection: data-netlify="true" + name attribute) -->
+            <form class="contact-form" id="contact-form" name="contact" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" data-reveal data-reveal-delay="0.2">
+                <input type="hidden" name="form-name" value="contact">
+                <p class="hidden" style="position:absolute;left:-9999px"><label>Don’t fill this out: <input name="bot-field"></label></p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="full-name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+250 XXX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Needed</label>
+                        <select id="service" name="service">
+                            <option value="">Select a service</option>
+                            <option>National Relocation</option>
+                            <option>Local Moves</option>
+                            <option>Expert Packaging</option>
+                            <option>Pet Relocation</option>
+                            <option>Office Moves</option>
+                            <option>International Shipping</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full">
+                    <label for="message">Tell Us More</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Describe your moving needs, pickup and delivery locations, preferred dates..."></textarea>
+                </div>
+                <button type="submit" class="form-submit-btn">
+                    <span>Send Message</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+                <div class="form-success" id="form-success">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Message Sent!</strong> We'll get back to you within 24 hours.
+                </div>
+            </form>
+        </div>
+
+        <!-- Map -->
+        <div class="map-container" data-reveal>
+            <div class="map-header">
+                <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+            </div>
+            <div class="map-embed">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d199207.84664365887!2d29.903820134836918!3d-1.9705793643938727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca5d6d8d719f5%3A0xe58f7fd403d1144e!2sKigali%2C%20Rwanda!5e0!3m2!1sen!2s!4v1690201234567!5m2!1sen!2s"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-banner">
+    <div class="cta-banner-bg" style="background-image: url('images/protection.webp')"></div>
+    <div class="cta-banner-overlay"></div>
+    <div class="container cta-content">
+        <div data-reveal>
+            <h2>Ready to Move?</h2>
+            <p>Contact us today for a free, no-obligation quote — we'll handle the rest!</p>
+            <div class="cta-actions">
+                <a href="tel:+250780620735" class="cta-btn-primary">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+                <a href="https://wa.me/250791176705" target="_blank" class="cta-btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <picture><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Mpano Logo" class="footer-logo"></picture>
+            <p>Rwanda's most trusted courier and relocation partner. Moving your world with care and precision since 2023.</p>
+            <div class="footer-socials">
+                <a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/mpanoservices" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/250791176705" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-links-col">
+            <h5>Quick Links</h5>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#network">Our Network</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+        </div>
+        <div class="footer-links-col">
+            <h5>Our Services</h5>
+            <ul>
+                <li><a href="#services">National Relocation</a></li>
+                <li><a href="#services">Local Moves</a></li>
+                <li><a href="#services">Expert Packaging</a></li>
+                <li><a href="#services">Pet Relocation</a></li>
+                <li><a href="#services">Office Moves</a></li>
+            </ul>
+        </div>
+        <div class="footer-links-col">
+            <h5>Contact Info</h5>
+            <ul class="footer-contact-list">
+                <li><i class="fas fa-map-marker-alt"></i> <a href="https://www.google.com/maps/search/?api=1&query=Nyamirambo+KN2+Ave+Kigali+Rwanda" target="_blank" rel="noopener noreferrer">Nyamirambo, KN2 Ave, Kigali</a></li>
+                <li><i class="fas fa-phone"></i> <a href="tel:+250780620735">0780 620 735</a></li>
+                <li><i class="fas fa-phone"></i> <a href="tel:+250791176705">0791 176 705</a></li>
+                <li><i class="fas fa-envelope"></i> <a href="mailto:mpanocourrierandrelocationserv@gmail.com">Email Us</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Mpano Courier &amp; Relocation Services. All Rights Reserved.</p>
+        <p><a href="https://uwaberatelesphore.netlify.app/" target="_blank">Contact Developer</a></p>
+    </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scroll-top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+</body>
+</html>
