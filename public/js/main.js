@@ -46,7 +46,7 @@ if (dot && outline) {
   }
   animateOutline();
 
-  document.querySelectorAll('a, button, .service-card, .gallery-item, .why-card, .faq-question, .nav-logo, .footer-logo').forEach(el => {
+  document.querySelectorAll('a, button, .service-card, .gallery-item, .why-card, .network-card, .district-card, .faq-question, .nav-logo, .footer-logo').forEach(el => {
     el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
     el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
   });
@@ -178,8 +178,7 @@ function animateCounter(el) {
    SCROLL REVEAL + COUNTERS
 ===================================== */
 function initReveal() {
-  const revealEls = document.querySelectorAll('[data-reveal]');
-  // Reveal all immediately so all text is visible and never disappears
+  const revealEls = document.querySelectorAll('[data-reveal]:not([data-lazy-cursor])');
   revealEls.forEach(el => el.classList.add('revealed'));
 
   const observer = new IntersectionObserver((entries) => {
@@ -205,6 +204,17 @@ function initReveal() {
     });
   }, { threshold: 0.5 });
   heroCounters.forEach(el => heroObs.observe(el));
+}
+
+/* ====================================
+   LAZY CURSOR – content revealed when cursor is on it (hover/focus)
+===================================== */
+function initLazyCursor() {
+  document.querySelectorAll('[data-lazy-cursor]').forEach(el => {
+    const reveal = () => el.classList.add('revealed');
+    el.addEventListener('mouseenter', reveal);
+    el.addEventListener('focusin', reveal);
+  });
 }
 
 /* ====================================
@@ -276,20 +286,34 @@ function initContactForm() {
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     btn.disabled = true;
 
-    const action = form.getAttribute('action') || '/';
+    // Netlify Forms require application/x-www-form-urlencoded and URL-encoded body. Post to current page.
+    const action = form.action || window.location.pathname || '/';
+    const formData = new FormData(form);
+    const encodedBody = new URLSearchParams(formData).toString();
+
     try {
       const res = await fetch(action, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          Accept: 'application/json'
+        },
+        body: encodedBody
       });
       if (res.ok) {
         success?.classList.add('visible');
         form.reset();
         setTimeout(() => success?.classList.remove('visible'), 6000);
       } else {
-        const data = await res.json().catch(() => ({}));
-        alert(data.message || 'Something went wrong. Please try again.');
+        const text = await res.text();
+        let message = 'Something went wrong. Please try again.';
+        try {
+          const data = JSON.parse(text);
+          if (data.message) message = data.message;
+        } catch (_) {
+          if (res.status === 404) message = 'Form could not be reached. Please ensure form detection is enabled in Netlify and redeploy.';
+        }
+        alert(message);
       }
     } catch (err) {
       alert('Unable to send. Check your connection and try again.');
@@ -425,6 +449,7 @@ function initMagneticBtns() {
 ===================================== */
 function initAnimations() {
   initReveal();
+  initLazyCursor();
   initFAQs();
   initTestimonials();
   initContactForm();
