@@ -290,6 +290,7 @@
 
                     <!-- Dashboard Section -->
                     <div id="dashboardSection" class="content-section">
+                        <div class="help-note" id="fetchErrorNote" style="display: none;"></div>
                         <div class="row">
                             <div class="col-md-4 mb-4">
                                 <div class="report-card">
@@ -471,9 +472,25 @@
 
         async function loadDashboardData() {
             try {
+                const errorEl = document.getElementById('fetchErrorNote');
+                if (errorEl) {
+                    errorEl.style.display = 'none';
+                    errorEl.textContent = '';
+                }
                 // Load enquiries count
                 const enquiriesResponse = await fetch('/api/enquiries');
-                const enquiries = await enquiriesResponse.json();
+                if (!enquiriesResponse.ok) {
+                    let payload = null;
+                    try { payload = await enquiriesResponse.json(); } catch (_) {}
+                    const msg = (payload && (payload.error || payload.message)) ? (payload.error || payload.message) : await enquiriesResponse.text();
+                    throw new Error(`Enquiries fetch failed (${enquiriesResponse.status}): ${msg}`);
+                }
+                const payload = await enquiriesResponse.json().catch(() => null);
+                if (!Array.isArray(payload)) {
+                    const msg = (payload && (payload.error || payload.message)) ? (payload.error || payload.message) : 'Enquiries payload is not an array';
+                    throw new Error(msg);
+                }
+                const enquiries = payload;
                 document.getElementById('totalEnquiries').textContent = enquiries.length;
                 
                 // Today's enquiries
@@ -492,13 +509,34 @@
                 if (weekEl) weekEl.textContent = weekCount;
             } catch (error) {
                 console.error('Error loading dashboard data:', error);
+                const errorEl = document.getElementById('fetchErrorNote');
+                if (errorEl) {
+                    errorEl.textContent = error?.message ? String(error.message) : 'Failed to load enquiries.';
+                    errorEl.style.display = 'block';
+                }
             }
         }
 
         async function loadEnquiries() {
             try {
+                const errorEl = document.getElementById('fetchErrorNote');
+                if (errorEl) {
+                    errorEl.style.display = 'none';
+                    errorEl.textContent = '';
+                }
                 const response = await fetch('/api/enquiries');
-                const enquiries = await response.json();
+                if (!response.ok) {
+                    let payload = null;
+                    try { payload = await response.json(); } catch (_) {}
+                    const msg = (payload && (payload.error || payload.message)) ? (payload.error || payload.message) : await response.text();
+                    throw new Error(`Enquiries fetch failed (${response.status}): ${msg}`);
+                }
+                const payload = await response.json().catch(() => null);
+                if (!Array.isArray(payload)) {
+                    const msg = (payload && (payload.error || payload.message)) ? (payload.error || payload.message) : 'Enquiries payload is not an array';
+                    throw new Error(msg);
+                }
+                const enquiries = payload;
                 const badge = document.getElementById('submissionsBadge');
                 if (badge) badge.textContent = `${enquiries.length} submissions`;
                 
@@ -519,6 +557,11 @@
                 });
             } catch (error) {
                 console.error('Error loading enquiries:', error);
+                const errorEl = document.getElementById('fetchErrorNote');
+                if (errorEl) {
+                    errorEl.textContent = error?.message ? String(error.message) : 'Failed to load enquiries.';
+                    errorEl.style.display = 'block';
+                }
             }
         }
 

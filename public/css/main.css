@@ -499,18 +499,29 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 }
 .about-text-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; color: var(--text); }
 .about-text-card p { color: var(--text-muted); line-height: 1.75; margin-bottom: 24px; }
-.about-features { display: flex; gap: 16px; flex-wrap: wrap; }
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
 .about-feature {
   display: flex; align-items: center; gap: 10px;
   background: var(--off-white); border-radius: var(--radius-sm);
-  padding: 10px 16px; font-size: 0.9rem; font-weight: 500;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  min-height: 50px; /* equal height */
+  justify-content: center; /* center icon+text inside equal width */
+  overflow: hidden;
 }
 
 /* Keep the "Fully Insured / Punctual / Expert Team" chips fixed in-card on phones */
 @media (max-width: 768px) {
   .about-features {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     width: 100%;
   }
@@ -518,11 +529,12 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
     width: 100%;
     min-width: 0;
     justify-content: center;
-    padding: 8px 8px;
+    padding: 8px 6px;
     font-size: clamp(0.72rem, 0.25vw + 0.68rem, 0.82rem);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    min-height: 46px; /* keep equal rectangles on mobile */
   }
   .feature-icon-sm {
     width: 26px;
@@ -559,15 +571,14 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 }
 .chip:hover { background: rgba(0,200,83,0.25); border-color: var(--green); }
 
-/* National Coverage chips: 3 on first row, 2 centered on second */
+/* National Coverage chips: 3 on first row, 3 on second */
 .provinces-chips {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   align-items: center;
 }
 .provinces-chips .chip {
-  grid-column: span 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -581,17 +592,14 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.provinces-chips .chip:nth-child(4),
-.provinces-chips .chip:nth-child(5) {
-  grid-column: span 3;
-}
 
 /* 5 cards: 5-1-1 (5 cols desktop, 1 col tablet/mobile), centered */
 .stats-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
-  max-width: 1000px; margin-left: auto; margin-right: auto; width: 100%;
+  /* Ensure cards stay centered and don't overflow due to aspect-ratio/min-height */
+  max-width: 1100px; margin-left: auto; margin-right: auto; width: 100%;
 }
 .stat-card {
   background: var(--white); border-radius: var(--radius);
@@ -1561,6 +1569,8 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1024px) {
   .container { padding-left: 22px; padding-right: 22px; }
+  /* Medium screens: hide "Get Quote" CTA from nav */
+  #navbar .nav-cta { display: none !important; }
   .nav-hamburger {
     flex-direction: row;
     gap: 10px;
@@ -1614,6 +1624,8 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 
 @media (max-width: 768px) {
   .container { padding-left: 18px; padding-right: 18px; }
+  /* Small screens: hide "Get Quote" CTA from nav overlay */
+  #navbar .nav-cta { display: none !important; }
   /* When menu is open, ensure navbar has a solid backdrop */
   #navbar.menu-open {
     background: linear-gradient(135deg, rgba(0, 77, 32, 1) 0%, rgba(13, 27, 42, 1) 100%) !important;
@@ -1747,8 +1759,19 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   .form-group input, .form-group select, .form-group textarea { padding: 12px 14px; }
 
   /* CTA banner: stack buttons nicely */
-  .cta-actions { flex-direction: column; align-items: center; }
-  .cta-btn-primary, .cta-btn-whatsapp { width: 100%; max-width: 420px; justify-content: center; }
+  .cta-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+  .cta-btn-primary, .cta-btn-whatsapp {
+    width: calc(50% - 7px);
+    max-width: none;
+    justify-content: center;
+    padding: 16px 18px;
+  }
   .about-grid { max-width: 480px; margin-left: auto; margin-right: auto; }
   /* Stats: 2 + 3 layout on phones too, tighter sizing */
   .stats-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }

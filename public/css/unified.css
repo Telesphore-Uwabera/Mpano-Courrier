@@ -198,6 +198,22 @@ body.has-home-navbar .contact-info-bar {
   word-break: break-word;
 }
 
+/* Subpage: Contact page info cards (stack icon, title, content vertically) */
+.py-5.bg-light .contact-info-card {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.py-5.bg-light .contact-info-card h4 {
+  margin-bottom: 0;
+}
+
+.py-5.bg-light .contact-info-card p {
+  margin: 0;
+}
+
 /* Medium icons in side-by-side feature rows */
 .d-flex > i.me-3 {
   font-size: var(--icon-md);
