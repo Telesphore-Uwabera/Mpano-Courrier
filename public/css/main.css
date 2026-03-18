@@ -779,6 +779,13 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 .services-carousel-viewport:hover .services-carousel-track {
   animation-play-state: paused;
 }
+
+/* Touch devices: avoid pausing the carousel on incidental "hover" */
+@media (hover: none) and (pointer: coarse) {
+  .services-carousel-viewport:hover .services-carousel-track {
+    animation-play-state: running;
+  }
+}
 .service-card {
   background: var(--white); border-radius: var(--radius);
   overflow: hidden; box-shadow: var(--shadow-sm);
@@ -1338,11 +1345,22 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 }
 
 @media (max-width: 1024px) {
-  /* SERVICES: make carousel feel continuous (no visual gaps) */
-  /* Medium/phones: show 1 card at a time, with visible spacing */
-  .services-carousel-viewport { max-width: 380px; margin-left: auto; margin-right: auto; }
-  .services-carousel-track { gap: 18px; }
-  .service-card { flex: 0 0 340px; margin-bottom: 0; }
+  /* SERVICES: continuous carousel (no horizontal gaps) */
+  #services .section-header { margin-bottom: 26px; }
+  .services-carousel-viewport {
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .services-carousel-track { gap: 0; }
+  .service-card { flex: 0 0 340px; margin-bottom: 18px; }
+  /* Make service text fit comfortably */
+  .service-body { padding: 18px 18px; }
+  .service-body h3 { font-size: 1.02rem; }
+  .service-body p { font-size: 0.82rem; margin-bottom: 12px; }
+  .service-link { font-size: 0.82rem; }
 }
 
 @media (max-width: 480px) {
@@ -1355,9 +1373,18 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   #contact .contact-cta-text { font-size: 1.03rem; }
 
   /* Services: tighter one-card view on very small screens */
-  .services-carousel-viewport { max-width: 320px; }
-  .services-carousel-track { gap: 14px; }
-  .service-card { flex: 0 0 300px; }
+  #services .section-header { margin-bottom: 22px; }
+  .services-carousel-viewport {
+    max-width: 320px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .services-carousel-track { gap: 0; }
+  .service-card { flex: 0 0 300px; margin-bottom: 18px; }
+  .service-img-wrap { height: 180px; }
+  .service-body { padding: 16px 16px; }
+  .service-body h3 { font-size: 0.98rem; }
+  .service-body p { font-size: 0.8rem; }
 }
 
 /* Keep existing max-width 1024 contact form styling blocks (used by other pages). */
@@ -1729,8 +1756,8 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   .ticker { gap: 34px; font-size: 0.84rem; }
 
   /* Services carousel: better fit on phones */
-  .services-carousel-track { gap: 18px; }
-  .service-card { flex: 0 0 320px; margin-bottom: 0; }
+  .services-carousel-track { gap: 0; }
+  .service-card { flex: 0 0 320px; margin-bottom: 18px; }
   .service-img-wrap { height: 190px; }
 
   /* Testimonials: reduce oversized text and padding */
@@ -1814,7 +1841,7 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   .gallery-masonry { grid-template-columns: 1fr; grid-template-rows: auto; }
   .gallery-item.g-4, .gallery-item.g-5, .gallery-item.g-6 { display: none; }
   .btn-primary-hero, .btn-ghost-hero { width: 100%; justify-content: center; }
-  .services-carousel-track { gap: 14px; }
-  .service-card { flex: 0 0 300px; margin-bottom: 0; }
+  .services-carousel-track { gap: 0; }
+  .service-card { flex: 0 0 300px; margin-bottom: 18px; }
   .contact-form { padding: 18px; }
 }

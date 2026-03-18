@@ -198,6 +198,21 @@ body.has-home-navbar .contact-info-bar {
   word-break: break-word;
 }
 
+/* Contact page (Bootstrap): keep contact text in a single row under titles */
+.py-5.bg-light .contact-info-card p,
+.py-5.bg-light .contact-info-card a {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .py-5.bg-light .contact-info-card p,
+  .py-5.bg-light .contact-info-card a {
+    font-size: 0.88rem;
+  }
+}
+
 /* Subpage: Contact page info cards (stack icon, title, content vertically) */
 .py-5.bg-light .contact-info-card {
   flex-direction: column;
