@@ -8,14 +8,45 @@
 /* ====================================
    PRELOADER
 ===================================== */
+// Hide preloader ASAP on repeat visits (prevents "flash" during navigation).
+(() => {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) return;
+  try {
+    if (sessionStorage.getItem('mpano_preloader_seen') === '1') {
+      preloader.classList.add('hidden');
+    }
+  } catch (_) {}
+})();
+
 window.addEventListener('load', () => {
   const fill = document.querySelector('.preloader-fill');
   const preloader = document.getElementById('preloader');
+
+  const storageKey = 'mpano_preloader_seen';
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem(storageKey) === '1';
+  } catch (_) {}
+
+  // If we've already shown the splash in this tab session, skip it.
+  if (alreadySeen || !preloader) {
+    preloader?.classList.add('hidden');
+    document.body.classList.add('enable-hero-anim');
+    document.querySelector('.hero-section')?.classList.add('loaded');
+    initAnimations();
+    return;
+  }
+
+  // Mark as seen immediately so navigating away/back doesn't replay it.
+  try {
+    sessionStorage.setItem(storageKey, '1');
+  } catch (_) {}
+
   if (fill) fill.style.width = '100%';
   setTimeout(() => {
-    if (preloader) {
-      preloader.classList.add('hidden');
-    }
+    preloader.classList.add('hidden');
+    document.body.classList.add('enable-hero-anim');
     document.querySelector('.hero-section')?.classList.add('loaded');
     initAnimations();
   }, 7000);
@@ -46,7 +77,7 @@ if (dot && outline) {
   }
   animateOutline();
 
-  document.querySelectorAll('a, button, .service-card, .gallery-item, .why-card, .network-card, .district-card, .faq-question, .nav-logo, .footer-logo').forEach(el => {
+  document.querySelectorAll('a, button, .service-card, .gallery-item, .why-card, .why-feature-card, .reach-card, .network-card, .district-card, .faq-question, .nav-logo, .footer-logo').forEach(el => {
     el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
     el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
   });
@@ -55,9 +86,48 @@ if (dot && outline) {
 /* ====================================
    NAVBAR
 ===================================== */
-const navbar = document.getElementById('navbar');
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('nav-links');
+let navbar = null;
+let hamburger = null;
+let navLinks = null;
+
+function initNavbar() {
+  navbar = document.getElementById('navbar');
+  hamburger = document.getElementById('hamburger');
+  navLinks = document.getElementById('nav-links');
+
+  // Bind once (important for subpages where navbar is injected async).
+  if (hamburger && !hamburger.dataset.bound) {
+    hamburger.dataset.bound = '1';
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks?.classList.toggle('open');
+      navbar?.classList.toggle('menu-open');
+      document.body.classList.toggle('nav-locked');
+    });
+  }
+
+  if (navLinks && !navLinks.dataset.bound) {
+    navLinks.dataset.bound = '1';
+    // Close mobile menu on link click (event delegation)
+    navLinks.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('.nav-link, .nav-cta')) {
+        hamburger?.classList.remove('open');
+        navLinks.classList.remove('open');
+        navbar?.classList.remove('menu-open');
+        document.body.classList.remove('nav-locked');
+      }
+    });
+  }
+}
+
+initNavbar();
+
+// When shared navbar/footer are injected on subpages, initialize again.
+document.addEventListener('mpano:includes:loaded', () => {
+  initNavbar();
+});
 
 window.addEventListener('scroll', () => {
   if (window.scrollY > 60) {
@@ -79,19 +149,6 @@ window.addEventListener('scroll', () => {
   // Scroll-to-top
   const st = document.getElementById('scroll-top');
   if (st) st.classList.toggle('visible', window.scrollY > 400);
-});
-
-hamburger?.addEventListener('click', () => {
-  hamburger.classList.toggle('open');
-  navLinks?.classList.toggle('open');
-});
-
-// Close mobile menu on link click
-document.querySelectorAll('.nav-link, .nav-cta').forEach(link => {
-  link.addEventListener('click', () => {
-    hamburger?.classList.remove('open');
-    navLinks?.classList.remove('open');
-  });
 });
 
 /* ====================================
@@ -204,6 +261,39 @@ function initReveal() {
     });
   }, { threshold: 0.5 });
   heroCounters.forEach(el => heroObs.observe(el));
+}
+
+/* ====================================
+   SECTION SCROLL ANIMATIONS – lazy display when section enters viewport
+===================================== */
+function initSectionAnimations() {
+  document.body.classList.add('enable-section-anim');
+  const sections = document.querySelectorAll('.section[data-animate]');
+  if (!sections.length) return;
+
+  // Fallback: immediately reveal anything already in/near viewport.
+  try {
+    const vh = window.innerHeight || 800;
+    sections.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 1.15 && r.bottom > 0) el.classList.add('section-inview');
+    });
+  } catch (_) {}
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('section-inview');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  sections.forEach(el => observer.observe(el));
+
+  // Safety: never allow sections to remain invisible.
+  setTimeout(() => {
+    sections.forEach(el => el.classList.add('section-inview'));
+  }, 2500);
 }
 
 /* ====================================
@@ -324,10 +414,20 @@ function initContactForm() {
 }
 
 /* ====================================
-   FOOTER YEAR
+   FOOTER YEAR + YEARS SINCE 2023
 ===================================== */
 const yearEl = document.getElementById('footer-year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+function updateYearsSinceStart() {
+  const startYear = 2023;
+  const currentYear = new Date().getFullYear();
+  const years = Math.max(1, currentYear - startYear + 1);
+  document.querySelectorAll('[data-years-since="2023"]').forEach(el => {
+    el.textContent = years;
+  });
+}
+updateYearsSinceStart();
 
 /* ====================================
    GSAP ANIMATIONS (if available)
@@ -376,11 +476,7 @@ function initGSAP() {
   gsap.from('.about-section .stat-card', { y: 44, duration: 0.55, stagger: 0.1, ease: 'power2.out',
     scrollTrigger: { trigger: '#about', start: stStart, toggleActions: toggle } });
 
-  // Why: slide from left with elastic feel, staggered cards
-  gsap.from('.why-section .section-header', { x: -72, duration: 0.75, ease: 'power3.out',
-    scrollTrigger: { trigger: '#why-us', start: stStart, toggleActions: toggle } });
-  gsap.from('.why-card', { x: -96, duration: 0.7, stagger: 0.14, ease: 'power3.out',
-    scrollTrigger: { trigger: '#why-us', start: stStart, toggleActions: toggle } });
+  // Why section removed
 
   // Services: scale-in + slide up, smooth
   gsap.from('.services-section .section-header', { scale: 0.92, y: 24, duration: 0.7, ease: 'power2.out',
@@ -390,8 +486,6 @@ function initGSAP() {
 
   // Network: slide from right, then district cards rise
   gsap.from('.network-content .section-header', { x: 72, duration: 0.7, ease: 'power3.out',
-    scrollTrigger: { trigger: '#network', start: stStart, toggleActions: toggle } });
-  gsap.from('.network-card', { x: 88, duration: 0.6, stagger: 0.12, ease: 'power3.out',
     scrollTrigger: { trigger: '#network', start: stStart, toggleActions: toggle } });
   gsap.from('.district-card', { y: 56, duration: 0.6, stagger: 0.14, ease: 'back.out(1.15)',
     scrollTrigger: { trigger: '.district-showcase', start: stStart, toggleActions: toggle } });
@@ -449,6 +543,7 @@ function initMagneticBtns() {
 ===================================== */
 function initAnimations() {
   initReveal();
+  initSectionAnimations();
   initLazyCursor();
   initFAQs();
   initTestimonials();

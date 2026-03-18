@@ -18,7 +18,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <!-- Main CSS -->
-    <link rel="stylesheet" href="css/main.css?v=2">
+    <link rel="stylesheet" href="css/main.css?v=11">
 </head>
 <body>
 
@@ -42,17 +42,17 @@
             <picture><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Mpano Logo" class="nav-logo"></picture>
         </a>
         <ul class="nav-links" id="nav-links">
-            <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
-            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-            <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
-            <li><a href="#network" class="nav-link" data-section="network">Network</a></li>
-            <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
-            <li><a href="#faqs" class="nav-link" data-section="faqs">FAQs</a></li>
-            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-            <li><a href="#contact" class="nav-cta">Get Quote <i class="fas fa-arrow-right"></i></a></li>
+            <li><a href="index.html" class="nav-link active" data-section="hero"><i class="fas fa-house"></i> Home</a></li>
+            <li><a href="index.html#about" class="nav-link" data-section="about"><i class="fas fa-circle-info"></i> About</a></li>
+            <li><a href="services.html" class="nav-link" data-section="services"><i class="fas fa-truck"></i> Services</a></li>
+            <li><a href="index.html#network" class="nav-link" data-section="network"><i class="fas fa-map-location-dot"></i> Network</a></li>
+            <li><a href="#gallery" class="nav-link" data-section="gallery"><i class="fas fa-images"></i> Gallery</a></li>
+            <li><a href="faqs.html" class="nav-link" data-section="faqs"><i class="fas fa-circle-question"></i> FAQs</a></li>
+            <li><a href="contact.html" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="contact.html" class="nav-cta">Get Quote <i class="fas fa-arrow-right"></i></a></li>
         </ul>
         <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
+            <span class="burger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
     </div>
 </nav>
@@ -133,7 +133,7 @@
 </div>
 
 <!-- ===== ABOUT SECTION ===== -->
-<section id="about" class="section about-section">
+<section id="about" class="section about-section" data-animate="fade-up">
     <div class="container">
         <div class="section-header" data-reveal>
             <span class="eyebrow-label">Our Story</span>
@@ -146,7 +146,7 @@
             <div class="about-text-card" data-reveal data-reveal-delay="0.1">
                 <div class="card-accent-line"></div>
                 <h3>Professional Excellence</h3>
-                <p>With over 2 years of dedicated service across Rwanda, we've built a reputation for reliability and excellence in relocation and courier solutions. We serve businesses, aid organisations, agents, and private individuals with unparalleled dedication.</p>
+                <p>With over <span data-years-since="2023"></span> years of dedicated service across Rwanda, we've built a reputation for reliability and excellence in relocation and courier solutions. We serve businesses, aid organisations, agents, and private individuals with unparalleled dedication.</p>
                 <div class="about-features">
                     <div class="about-feature">
                         <div class="feature-icon-sm"><i class="fas fa-shield-alt"></i></div>
@@ -208,41 +208,38 @@
     </div>
 </section>
 
-<!-- ===== WHY CHOOSE US ===== -->
-<section id="why-us" class="section why-section">
-    <div class="section-bg-pattern"></div>
+<!-- ===== WHY US SECTION (The Difference We Make) ===== -->
+<section id="why" class="section why-section" data-animate="fade-up">
+    <div class="section-bg-pattern" aria-hidden="true"></div>
     <div class="container">
         <div class="section-header" data-reveal>
-            <span class="eyebrow-label">Why Mpano</span>
-            <h2 class="section-title">The <em>Difference</em> We Make</h2>
+            <span class="eyebrow-label">Why Choose Us</span>
+            <h2 class="section-title">The Difference <em>We Make</em></h2>
             <p class="section-subtitle">Experience the intersection of technology and professional care.</p>
         </div>
+
         <div class="why-grid">
             <div class="why-card" data-lazy-cursor data-lazy-cursor-delay="0.1" tabindex="0">
-                <div class="why-icon-wrap emerald">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
+                <div class="why-icon-wrap emerald"><i class="fas fa-shield-alt"></i></div>
                 <h3>Fully Insured</h3>
                 <p>Complete safety guarantee and insurance coverage for every single item we handle. Your peace of mind is our priority.</p>
                 <div class="why-card-footer">
                     <span class="learn-chip">Trusted Protection</span>
                 </div>
             </div>
+
             <div class="why-card featured" data-lazy-cursor data-lazy-cursor-delay="0.2" tabindex="0">
-                <div class="why-featured-badge">Most Popular</div>
-                <div class="why-icon-wrap gold">
-                    <i class="fas fa-clock"></i>
-                </div>
+                <span class="why-featured-badge">Most Popular</span>
+                <div class="why-icon-wrap gold"><i class="fas fa-clock"></i></div>
                 <h3>On-Time Service</h3>
                 <p>Punctuality is our hallmark. We respect your schedule with precise planning, real-time tracking and dedicated staff.</p>
                 <div class="why-card-footer">
                     <span class="learn-chip">Zero Delays</span>
                 </div>
             </div>
+
             <div class="why-card" data-lazy-cursor data-lazy-cursor-delay="0.3" tabindex="0">
-                <div class="why-icon-wrap blue">
-                    <i class="fas fa-users"></i>
-                </div>
+                <div class="why-icon-wrap blue"><i class="fas fa-users"></i></div>
                 <h3>Expert Team</h3>
                 <p>Highly trained professionals equipped with the best tools for the job. Every team member is vetted and skilled.</p>
                 <div class="why-card-footer">
@@ -254,7 +251,7 @@
 </section>
 
 <!-- ===== SERVICES SECTION ===== -->
-<section id="services" class="section services-section">
+<section id="services" class="section services-section" data-animate="slide-left">
     <div class="container">
         <div class="section-header" data-reveal>
             <span class="eyebrow-label">What We Offer</span>
@@ -416,32 +413,43 @@
         </div>
 
 
-<!-- ===== NETWORK SECTION ===== -->
-<section id="network" class="section network-section">
+<!-- ===== OUR REACH SECTION (Trusted Colleagues, Standards, Coverage) ===== -->
+<section id="reach" class="section reach-section" data-animate="fade-up">
+    <div class="container">
+        <div class="section-header" data-reveal>
+            <span class="eyebrow-label">Our Reach</span>
+            <h2 class="section-title">Trusted <em>Nationwide</em></h2>
+            <p class="section-subtitle">Standards, colleagues, and coverage that set us apart across Rwanda.</p>
+        </div>
+        <div class="reach-grid">
+            <div class="reach-card" data-lazy-cursor data-lazy-cursor-delay="0.1" tabindex="0">
+                <div class="reach-card-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Trusted Colleagues</h3>
+                <p>Having worked across Rwanda nationally for over <span data-years-since="2023"></span> years, we have a strong network of trusted colleagues and friends in the industry who share our standards.</p>
+            </div>
+            <div class="reach-card" data-lazy-cursor data-lazy-cursor-delay="0.2" tabindex="0">
+                <div class="reach-card-icon"><i class="fas fa-award"></i></div>
+                <h3>National Standards</h3>
+                <p>Mpano Courier works to the highest national standards, bringing a wealth of experience and knowledge to the service of our valued clients every day.</p>
+            </div>
+            <div class="reach-card" data-lazy-cursor data-lazy-cursor-delay="0.3" tabindex="0">
+                <div class="reach-card-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3>District Coverage</h3>
+                <p>Deep expertise in Gasabo, Kicukiro, and Nyarugenge districts — plus full national coverage to any corner of Rwanda's beautiful provinces.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NETWORK SECTION (District cards only) ===== -->
+<section id="network" class="section network-section" data-animate="rain">
     <div class="network-parallax-bg" style="background-image: url('images/about-us.webp')"></div>
     <div class="network-overlay"></div>
     <div class="container network-content">
         <div class="section-header light" data-reveal>
-            <span class="eyebrow-label light">Our Reach</span>
-            <h2 class="section-title light">Our <em>Network</em></h2>
+            <span class="eyebrow-label light">Our Network</span>
+            <h2 class="section-title light">Explore by <em>District</em></h2>
             <p class="section-subtitle light">Trusted coverage across the entire nation.</p>
-        </div>
-        <div class="network-grid">
-            <div class="network-card" data-lazy-cursor data-lazy-cursor-delay="0.1" tabindex="0">
-                <div class="network-card-icon"><i class="fas fa-handshake"></i></div>
-                <h3>Trusted Colleagues</h3>
-                <p>Having worked across Rwanda nationally for over 2 years, we have a strong network of trusted colleagues and friends in the industry who share our standards.</p>
-            </div>
-            <div class="network-card" data-lazy-cursor data-lazy-cursor-delay="0.2" tabindex="0">
-                <div class="network-card-icon"><i class="fas fa-award"></i></div>
-                <h3>National Standards</h3>
-                <p>Mpano Courier works to the highest national standards, bringing a wealth of experience and knowledge to the service of our valued clients every day.</p>
-            </div>
-            <div class="network-card" data-lazy-cursor data-lazy-cursor-delay="0.3" tabindex="0">
-                <div class="network-card-icon"><i class="fas fa-map-marked-alt"></i></div>
-                <h3>District Coverage</h3>
-                <p>Deep expertise in Gasabo, Kicukiro, and Nyarugenge districts — plus full national coverage to any corner of Rwanda's beautiful provinces.</p>
-            </div>
         </div>
 
         <!-- District Cards -->
@@ -450,21 +458,21 @@
                 <div class="district-card-overlay">
                     <h3>Gasabo District</h3>
                     <p>Explore projects and developments shaping this bustling district.</p>
-                    <a href="#gallery" class="district-btn">Explore</a>
+                    <a href="gasabo.html" class="district-btn">Explore</a>
                 </div>
             </div>
             <div class="district-card" data-lazy-cursor data-lazy-cursor-delay="0.2" style="background-image: url('images/kicukiro.webp')" tabindex="0">
                 <div class="district-card-overlay">
                     <h3>Kicukiro District</h3>
                     <p>Discover the latest from one of Rwanda's thriving communities.</p>
-                    <a href="#gallery" class="district-btn">Explore</a>
+                    <a href="kicukiro.html" class="district-btn">Explore</a>
                 </div>
             </div>
             <div class="district-card" data-lazy-cursor data-lazy-cursor-delay="0.3" style="background-image: url('images/nyarugenge.webp')" tabindex="0">
                 <div class="district-card-overlay">
                     <h3>Nyarugenge District</h3>
                     <p>Stay informed about innovations in the heart of Kigali.</p>
-                    <a href="#gallery" class="district-btn">Explore</a>
+                    <a href="nyarugenge.html" class="district-btn">Explore</a>
                 </div>
             </div>
         </div>
@@ -472,7 +480,7 @@
 </section>
 
 <!-- ===== GALLERY / PHOTOS SECTION ===== -->
-<section id="gallery" class="section gallery-section">
+<section id="gallery" class="section gallery-section" data-animate="fade-up">
     <div class="container">
         <div class="section-header" data-reveal>
             <span class="eyebrow-label">Visual Journey</span>
@@ -516,7 +524,7 @@
 </section>
 
 <!-- ===== TESTIMONIAL SECTION ===== -->
-<section id="testimonials" class="section testimonials-section">
+<section id="testimonials" class="section testimonials-section" data-animate="slide-right">
     <div class="testimonial-bg" style="background-image: url('images/testimonial.webp')"></div>
     <div class="testimonial-overlay"></div>
     <div class="container testimonials-content">
@@ -577,7 +585,7 @@
 </section>
 
 <!-- ===== FAQs SECTION ===== -->
-<section id="faqs" class="section faqs-section">
+<section id="faqs" class="section faqs-section" data-animate="fade-up">
     <div class="container">
         <div class="section-header" data-reveal>
             <span class="eyebrow-label">Got Questions?</span>
@@ -644,7 +652,7 @@
 </section>
 
 <!-- ===== CONTACT SECTION ===== -->
-<section id="contact" class="section contact-section">
+<section id="contact" class="section contact-section" data-animate="fade-in">
     <div class="contact-bg-deco"></div>
     <div class="container">
         <div class="section-header" data-reveal>
@@ -785,21 +793,21 @@
         <div class="footer-links-col">
             <h5>Quick Links</h5>
             <ul>
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#network">Our Network</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="index.html#network">Our Network</a></li>
                 <li><a href="#gallery">Gallery</a></li>
             </ul>
         </div>
         <div class="footer-links-col">
             <h5>Our Services</h5>
             <ul>
-                <li><a href="#services">National Relocation</a></li>
-                <li><a href="#services">Local Moves</a></li>
-                <li><a href="#services">Expert Packaging</a></li>
-                <li><a href="#services">Pet Relocation</a></li>
-                <li><a href="#services">Office Moves</a></li>
+                <li><a href="services.html">National Relocation</a></li>
+                <li><a href="services.html">Local Moves</a></li>
+                <li><a href="services.html">Expert Packaging</a></li>
+                <li><a href="services.html">Pet Relocation</a></li>
+                <li><a href="services.html">Office Moves</a></li>
             </ul>
         </div>
         <div class="footer-links-col">
@@ -824,6 +832,6 @@
 </button>
 
 <!-- Scripts -->
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>

@@ -7,42 +7,201 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        .sidebar {
+        :root{
+            --navy:#0d1b2a;
+            --navy2:#13263a;
+            --green:#00c853;
+            --greenDark:#007a33;
+            --bg:#f5f7f2;
+            --card:#ffffff;
+            --text:#0d1b2a;
+            --muted:#6b7a8d;
+            --shadow: 0 18px 50px rgba(13,27,42,0.14);
+            --radius: 18px;
+        }
+        body{ background: var(--bg); color: var(--text); }
+
+        /* Login */
+        .login-container{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:
+              radial-gradient(900px 420px at 10% 10%, rgba(0,200,83,.18), transparent 62%),
+              radial-gradient(900px 420px at 90% 0%, rgba(244,169,0,.12), transparent 60%),
+              linear-gradient(135deg, var(--navy) 0%, var(--greenDark) 100%);
+        }
+        .login-card{
+            background: rgba(255,255,255,0.96);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.28);
+            backdrop-filter: blur(10px);
+        }
+        .login-card h3{ font-weight: 800; letter-spacing:-0.02em; }
+
+        /* App shell */
+        .sidebar{
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 50%, #0b1623 100%);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            position: sticky;
+            top: 0;
         }
-        .sidebar .nav-link {
-            color: rgba(255,255,255,0.8);
-            padding: 12px 20px;
-            margin: 5px 0;
-            border-radius: 8px;
-            transition: all 0.3s;
+        .sidebar .brand{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding: 22px 18px 10px 18px;
         }
-        .sidebar .nav-link:hover,
-        .sidebar .nav-link.active {
-            background: rgba(255,255,255,0.1);
-            color: white;
+        .sidebar .brand img{
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.92);
+            padding: 6px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
         }
-        .main-content {
-            background: #f8f9fa;
-            min-height: 100vh;
+        .sidebar .brand .title{
+            color:#fff;
+            font-weight:800;
+            line-height:1.1;
         }
-        .card {
+        .sidebar .brand .sub{
+            color: rgba(255,255,255,0.55);
+            font-size: .8rem;
+            margin-top: 2px;
+        }
+        .sidebar .nav{ padding: 10px 12px 22px 12px; }
+        .sidebar .nav-link{
+            color: rgba(255,255,255,0.76);
+            padding: 12px 14px;
+            margin: 6px 0;
+            border-radius: 14px;
+            transition: transform .25s ease, background .25s ease, color .25s ease;
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+        .sidebar .nav-link i{ width: 18px; text-align:center; }
+        .sidebar .nav-link:hover{
+            background: rgba(255,255,255,0.08);
+            color:#fff;
+            transform: translateX(2px);
+        }
+        .sidebar .nav-link.active{
+            background: linear-gradient(135deg, rgba(0,200,83,0.22), rgba(0,200,83,0.10));
+            color:#fff;
+            border: 1px solid rgba(0,200,83,0.28);
+        }
+
+        .main-content{
+            min-height:100vh;
+            background:
+              radial-gradient(900px 420px at 20% 0%, rgba(0,200,83,.10), transparent 60%),
+              radial-gradient(900px 420px at 100% 0%, rgba(244,169,0,.06), transparent 55%),
+              var(--bg);
+        }
+        .topbar{
+            background: rgba(255,255,255,0.82);
+            border: 1px solid rgba(13,27,42,0.06);
+            border-radius: var(--radius);
+            box-shadow: 0 12px 30px rgba(13,27,42,0.08);
+            padding: 16px 18px;
+            backdrop-filter: blur(14px);
+        }
+        .page-title{
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+        .time-pill{
+            background: rgba(0,200,83,0.10);
+            border: 1px solid rgba(0,200,83,0.20);
+            color: var(--greenDark);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-weight: 700;
+            font-size: .85rem;
+        }
+
+        .report-card{
+            border: 1px solid rgba(13,27,42,0.08);
+            border-radius: var(--radius);
+            background: var(--card);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .report-card .card-body{ padding: 22px; }
+        .metric{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:14px;
+        }
+        .metric .label{ color: var(--muted); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; font-size: .78rem; }
+        .metric .value{ font-weight: 900; font-size: 2rem; letter-spacing: -0.02em; }
+        .metric .icon{
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background: rgba(0,200,83,0.12);
+            border: 1px solid rgba(0,200,83,0.20);
+            color: var(--greenDark);
+            flex-shrink:0;
+        }
+        .metric .icon.blue{
+            background: rgba(59,130,246,0.12);
+            border-color: rgba(59,130,246,0.20);
+            color: #2563eb;
+        }
+        .metric .icon.gold{
+            background: rgba(244,169,0,0.12);
+            border-color: rgba(244,169,0,0.22);
+            color: #b97700;
+        }
+
+        .table-wrap{
+            border: 1px solid rgba(13,27,42,0.08);
+            border-radius: var(--radius);
+            background: rgba(255,255,255,0.92);
+            box-shadow: var(--shadow);
+            overflow:hidden;
+        }
+        .table thead th{
+            background: rgba(13,27,42,0.92);
+            color: rgba(255,255,255,0.92);
             border: none;
-            border-radius: 15px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            font-weight: 800;
+            letter-spacing: .02em;
+            padding: 14px 16px;
         }
-        .login-container {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .table tbody td{
+            padding: 14px 16px;
+            vertical-align: middle;
+            border-color: rgba(13,27,42,0.06);
         }
-        .login-card {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        .badge-soft{
+            background: rgba(0,200,83,0.10);
+            border: 1px solid rgba(0,200,83,0.18);
+            color: var(--greenDark);
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-weight: 800;
+            font-size: .78rem;
+        }
+        .help-note{
+            color: rgba(255,255,255,0.68);
+            font-size: .82rem;
+            margin: 12px 18px 0;
+        }
+
+        @media (max-width: 992px){
+            .sidebar{ position: static; min-height: auto; }
         }
     </style>
 </head>
@@ -87,9 +246,15 @@
                 <!-- Sidebar -->
                 <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
                     <div class="position-sticky pt-3">
-                        <div class="text-center mb-4">
-                            <img src="images/logo.png" alt="Logo" height="40" class="mb-2">
-                            <h6 class="text-white">Admin Panel</h6>
+                        <div class="brand">
+                            <img src="images/logo.png" alt="Logo">
+                            <div>
+                                <div class="title">Mpano Admin</div>
+                                <div class="sub">Netlify submissions</div>
+                            </div>
+                        </div>
+                        <div class="help-note">
+                            This dashboard shows only form submissions captured by Netlify Forms.
                         </div>
                         <ul class="nav flex-column">
                             <li class="nav-item">
@@ -103,11 +268,6 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#" data-section="gallery">
-                                    <i class="fas fa-images me-2"></i>Gallery
-                                </a>
-                            </li>
-                            <li class="nav-item">
                                 <a class="nav-link" href="#" id="logoutBtn">
                                     <i class="fas fa-sign-out-alt me-2"></i>Logout
                                 </a>
@@ -118,10 +278,13 @@
 
                 <!-- Main Content -->
                 <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
-                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                        <h1 class="h2" id="pageTitle">Dashboard</h1>
-                        <div class="btn-toolbar mb-2 mb-md-0">
-                            <span class="text-muted" id="currentTime"></span>
+                    <div class="pt-3 pb-3">
+                        <div class="topbar d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                                <div class="text-muted">Overview of recent submissions.</div>
+                            </div>
+                            <div class="time-pill" id="currentTime"></div>
                         </div>
                     </div>
 
@@ -129,29 +292,47 @@
                     <div id="dashboardSection" class="content-section">
                         <div class="row">
                             <div class="col-md-4 mb-4">
-                                <div class="card text-center">
+                                <div class="report-card">
                                     <div class="card-body">
-                                        <i class="fas fa-envelope fa-3x text-primary mb-3"></i>
-                                        <h5 class="card-title">Total Enquiries</h5>
-                                        <h2 class="text-primary" id="totalEnquiries">0</h2>
+                                        <div class="metric">
+                                            <div>
+                                                <div class="label">Total submissions</div>
+                                                <div class="value" id="totalEnquiries">0</div>
+                                            </div>
+                                            <div class="icon">
+                                                <i class="fas fa-inbox"></i>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-4">
-                                <div class="card text-center">
+                                <div class="report-card">
                                     <div class="card-body">
-                                        <i class="fas fa-images fa-3x text-success mb-3"></i>
-                                        <h5 class="card-title">Gallery Images</h5>
-                                        <h2 class="text-success" id="totalImages">0</h2>
+                                        <div class="metric">
+                                            <div>
+                                                <div class="label">Today</div>
+                                                <div class="value" id="todayEnquiries">0</div>
+                                            </div>
+                                            <div class="icon gold">
+                                                <i class="fas fa-calendar-day"></i>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-4 mb-4">
-                                <div class="card text-center">
+                                <div class="report-card">
                                     <div class="card-body">
-                                        <i class="fas fa-clock fa-3x text-warning mb-3"></i>
-                                        <h5 class="card-title">Today's Enquiries</h5>
-                                        <h2 class="text-warning" id="todayEnquiries">0</h2>
+                                        <div class="metric">
+                                            <div>
+                                                <div class="label">Last 7 days</div>
+                                                <div class="value" id="weekEnquiries">0</div>
+                                            </div>
+                                            <div class="icon blue">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -160,87 +341,37 @@
 
                     <!-- Enquiries Section -->
                     <div id="enquiriesSection" class="content-section" style="display: none;">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="card-title mb-4">Recent Enquiries</h5>
-                                <div class="table-responsive">
-                                    <table class="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>Name</th>
-                                                <th>Email</th>
-                                                <th>Phone</th>
-                                                <th>Moving From</th>
-                                                <th>Moving To</th>
-                                                <th>Date</th>
-                                                <th>Actions</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="enquiriesTable">
-                                            <tr>
-                                                <td colspan="7" class="text-center">Loading...</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                        <div class="table-wrap">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 p-3">
+                                <div>
+                                    <div class="h5 mb-1">Form Submissions</div>
+                                    <div class="text-muted">Latest entries captured by Netlify Forms.</div>
                                 </div>
+                                <div class="badge-soft" id="submissionsBadge">0 submissions</div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>From</th>
+                                            <th>To</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="enquiriesTable">
+                                        <tr>
+                                            <td colspan="6" class="text-center p-4">Loading...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Gallery Section -->
-                    <div id="gallerySection" class="content-section" style="display: none;">
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    <h5 class="card-title">Gallery Management</h5>
-                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
-                                        <i class="fas fa-plus me-2"></i>Upload Image
-                                    </button>
-                                </div>
-                                <div class="row" id="galleryGrid">
-                                    <div class="col-12 text-center">
-                                        <div class="spinner-border" role="status">
-                                            <span class="visually-hidden">Loading...</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </main>
-            </div>
-        </div>
-    </div>
-
-    <!-- Upload Modal -->
-    <div class="modal fade" id="uploadModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Upload Image</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="uploadForm">
-                        <div class="mb-3">
-                            <label for="imageCaption" class="form-label">Caption</label>
-                            <input type="text" class="form-control" id="imageCaption" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="imageFile" class="form-label">Image</label>
-                            <input type="file" class="form-control" id="imageFile" accept="image/*" required>
-                        </div>
-                        <div id="uploadPreview" class="mb-3" style="display: none;">
-                            <img id="previewImg" class="img-fluid" alt="Preview">
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" id="uploadBtn">
-                        <i class="fas fa-upload me-2"></i>Upload
-                    </button>
-                </div>
             </div>
         </div>
     </div>
@@ -335,8 +466,6 @@
             
             if (section === 'enquiries') {
                 loadEnquiries();
-            } else if (section === 'gallery') {
-                loadGallery();
             }
         }
 
@@ -351,11 +480,16 @@
                 const today = new Date().toDateString();
                 const todayCount = enquiries.filter(e => new Date(e.created_at).toDateString() === today).length;
                 document.getElementById('todayEnquiries').textContent = todayCount;
-                
-                // Load gallery count
-                const galleryResponse = await fetch('/api/gallery');
-                const gallery = await galleryResponse.json();
-                document.getElementById('totalImages').textContent = gallery.length;
+
+                // Last 7 days
+                const now = Date.now();
+                const weekAgo = now - 7 * 24 * 60 * 60 * 1000;
+                const weekCount = enquiries.filter(e => {
+                    const t = new Date(e.created_at).getTime();
+                    return !Number.isNaN(t) && t >= weekAgo;
+                }).length;
+                const weekEl = document.getElementById('weekEnquiries');
+                if (weekEl) weekEl.textContent = weekCount;
             } catch (error) {
                 console.error('Error loading dashboard data:', error);
             }
@@ -365,6 +499,8 @@
             try {
                 const response = await fetch('/api/enquiries');
                 const enquiries = await response.json();
+                const badge = document.getElementById('submissionsBadge');
+                if (badge) badge.textContent = `${enquiries.length} submissions`;
                 
                 const tbody = document.getElementById('enquiriesTable');
                 tbody.innerHTML = '';
@@ -378,11 +514,6 @@
                         <td>${enquiry.moving_from}</td>
                         <td>${enquiry.moving_to}</td>
                         <td>${new Date(enquiry.created_at).toLocaleDateString()}</td>
-                        <td>
-                            <button class="btn btn-sm btn-danger" onclick="deleteEnquiry('${enquiry._id}')">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </td>
                     `;
                     tbody.appendChild(row);
                 });
@@ -390,114 +521,6 @@
                 console.error('Error loading enquiries:', error);
             }
         }
-
-        async function loadGallery() {
-            try {
-                const response = await fetch('/api/gallery');
-                const gallery = await response.json();
-                
-                const grid = document.getElementById('galleryGrid');
-                grid.innerHTML = '';
-                
-                gallery.forEach(item => {
-                    const col = document.createElement('div');
-                    col.className = 'col-md-4 mb-4';
-                    col.innerHTML = `
-                        <div class="card">
-                            <img src="${item.image_path}" class="card-img-top" alt="${item.caption}">
-                            <div class="card-body">
-                                <p class="card-text">${item.caption}</p>
-                                <button class="btn btn-sm btn-danger" onclick="deleteGalleryImage('${item._id}')">
-                                    <i class="fas fa-trash"></i> Delete
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                    grid.appendChild(col);
-                });
-            } catch (error) {
-                console.error('Error loading gallery:', error);
-            }
-        }
-
-        async function deleteEnquiry(id) {
-            if (confirm('Are you sure you want to delete this enquiry?')) {
-                try {
-                    const response = await fetch(`/api/enquiries?id=${id}`, { method: 'DELETE' });
-                    if (response.ok) {
-                        loadEnquiries();
-                        loadDashboardData();
-                    }
-                } catch (error) {
-                    console.error('Error deleting enquiry:', error);
-                }
-            }
-        }
-
-        async function deleteGalleryImage(id) {
-            if (confirm('Are you sure you want to delete this image?')) {
-                try {
-                    const response = await fetch(`/api/gallery?id=${id}`, { method: 'DELETE' });
-                    if (response.ok) {
-                        loadGallery();
-                        loadDashboardData();
-                    }
-                } catch (error) {
-                    console.error('Error deleting image:', error);
-                }
-            }
-        }
-
-        // Image upload
-        document.getElementById('imageFile').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('previewImg').src = e.target.result;
-                    document.getElementById('uploadPreview').style.display = 'block';
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        document.getElementById('uploadBtn').addEventListener('click', async function() {
-            const file = document.getElementById('imageFile').files[0];
-            const caption = document.getElementById('imageCaption').value;
-            
-            if (!file || !caption) {
-                alert('Please fill in all fields');
-                return;
-            }
-            
-            const reader = new FileReader();
-            reader.onload = async function(e) {
-                try {
-                    const response = await fetch('/api/gallery', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            image: e.target.result,
-                            caption: caption
-                        })
-                    });
-                    
-                    if (response.ok) {
-                        bootstrap.Modal.getInstance(document.getElementById('uploadModal')).hide();
-                        document.getElementById('uploadForm').reset();
-                        document.getElementById('uploadPreview').style.display = 'none';
-                        loadGallery();
-                        loadDashboardData();
-                    }
-                } catch (error) {
-                    console.error('Error uploading image:', error);
-                    alert('Error uploading image');
-                }
-            };
-            reader.readAsDataURL(file);
-        });
 
         function updateTime() {
             const now = new Date();
