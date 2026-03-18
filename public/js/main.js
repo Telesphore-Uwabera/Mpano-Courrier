@@ -571,21 +571,50 @@ function initServicesManualControls() {
   // Markup is duplicated (unique set + clones), so unique count is roughly half.
   const totalUnique = totalCards >= 2 ? Math.floor(totalCards / 2) : totalCards;
 
+  // On medium/small screens we do NOT want continuous motion.
+  // Users should navigate via prev/next (and we also add a swipe fallback for touch).
+  const manualOnly = window.matchMedia('(max-width: 1024px)').matches;
+
   let index = 0;
   let step = 0;
+  let cardWidth = 0;
+
+  const viewport = track.closest('.services-carousel-viewport');
 
   const readStep = () => {
-    const firstCard = track.querySelectorAll('.service-card')[0];
-    if (!firstCard) return;
-    const rect = firstCard.getBoundingClientRect();
-    const gap = parseFloat(window.getComputedStyle(track).gap || '0') || 0;
-    step = rect.width + gap;
+    const firstCard = cards[0];
+    const secondCard = cards[1];
+    if (!firstCard || !secondCard) return;
+
+    cardWidth = firstCard.getBoundingClientRect().width;
+
+    // offsetLeft is relative to the flex container (track), which matches our translateX usage.
+    const dx = secondCard.offsetLeft - firstCard.offsetLeft;
+    step = dx || 0;
+
+    // Fallback: if offsetLeft fails (rare), approximate with width + gap.
+    if (!step) {
+      const rect = firstCard.getBoundingClientRect();
+      const gap = parseFloat(window.getComputedStyle(track).gap || '0') || 0;
+      step = rect.width + gap;
+    }
   };
 
   const render = () => {
     if (!step) readStep();
     track.classList.add('manual');
-    track.style.transform = `translateX(${-index * step}px)`;
+
+    const baseTranslate = -index * step;
+
+    // On mobile/medium, center the active card within the viewport.
+    if (manualOnly && viewport && cardWidth) {
+      const viewportWidth = viewport.clientWidth;
+      const centerOffset = (viewportWidth - cardWidth) / 2;
+      track.style.transform = `translateX(${baseTranslate + centerOffset}px)`;
+      return;
+    }
+
+    track.style.transform = `translateX(${baseTranslate}px)`;
   };
 
   const safeModulo = (value, mod) => ((value % mod) + mod) % mod;
@@ -593,6 +622,7 @@ function initServicesManualControls() {
   // Auto-advance so the section never looks "static".
   let autoTimer = null;
   const startAuto = () => {
+    if (manualOnly) return; // disable continuous auto motion on <=1024px
     if (autoTimer) return;
     autoTimer = window.setInterval(() => {
       index = safeModulo(index + 1, totalUnique || 1);
@@ -622,16 +652,52 @@ function initServicesManualControls() {
   });
 
   // Pause auto-move while hovering the carousel (desktop).
-  const viewport = track.closest('.services-carousel-viewport');
   if (viewport) {
-    viewport.addEventListener('mouseenter', stopAuto);
-    viewport.addEventListener('mouseleave', startAuto);
+    if (!manualOnly) {
+      viewport.addEventListener('mouseenter', stopAuto);
+      viewport.addEventListener('mouseleave', startAuto);
+    }
   }
 
   // Initial position.
   readStep();
   render();
   startAuto();
+
+  // Touch swipe fallback so prev/next still works even if chevrons are off-screen/hidden.
+  if (manualOnly && viewport) {
+    let startX = null;
+    const onTouchStart = (e) => {
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      startX = t.clientX;
+    };
+    const onTouchEnd = (e) => {
+      if (startX === null) return;
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      const endX = t.clientX;
+      const dx = endX - startX;
+      startX = null;
+
+      // Ignore tiny movements (so taps still work).
+      if (Math.abs(dx) < 45) return;
+
+      // Swipe right => previous, swipe left => next.
+      if (dx > 0) {
+        if (!totalUnique) return;
+        index = safeModulo(index - 1, totalUnique);
+        render();
+      } else {
+        if (!totalUnique) return;
+        index = safeModulo(index + 1, totalUnique);
+        render();
+      }
+    };
+
+    viewport.addEventListener('touchstart', onTouchStart, { passive: true });
+    viewport.addEventListener('touchend', onTouchEnd, { passive: true });
+  }
 
   window.addEventListener('resize', () => {
     readStep();

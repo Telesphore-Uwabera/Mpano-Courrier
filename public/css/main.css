@@ -792,9 +792,9 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.10);
-  border: 1px solid rgba(255,255,255,0.20);
-  color: #fff;
+  background: rgba(0,200,83,0.12);
+  border: 1px solid rgba(0,122,51,0.35);
+  color: var(--green-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -803,8 +803,8 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 }
 .services-control-btn:hover {
   transform: translateY(-2px);
-  background: rgba(0,200,83,0.18);
-  border-color: rgba(0,200,83,0.35);
+  background: rgba(0,200,83,0.22);
+  border-color: rgba(0,200,83,0.55);
 }
 
 .services-carousel-track.manual {
@@ -1385,15 +1385,15 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
     mask-image: none;
   }
   .services-carousel-viewport {
-    max-width: 360px;
+    max-width: 420px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 0;
+    padding-right: 0;
   }
-  .services-carousel-track { gap: 0; animation: none !important; }
+  .services-carousel-track { gap: 16px; animation: none !important; }
   .services-controls { display: flex !important; }
-  .service-card { flex: 0 0 340px; margin-bottom: 18px; }
+  .service-card { flex: 0 0 320px; margin-bottom: 18px; }
   /* Make service text fit comfortably */
   .service-body { padding: 18px 18px; }
   .service-body h3 { font-size: 1.02rem; }
@@ -1414,12 +1414,12 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   #services .section-header { margin-bottom: 44px; }
   .services-carousel-viewport {
     max-width: 320px;
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 0;
+    padding-right: 0;
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .services-carousel-track { gap: 0; animation: none !important; }
+  .services-carousel-track { gap: 16px; animation: none !important; }
   /* Keep continuous animation on small screens */
   .service-card { flex: 0 0 300px; margin-bottom: 18px; }
   .service-img-wrap { height: 180px; }
