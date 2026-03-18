@@ -687,14 +687,7 @@
 <section id="contact" class="section contact-section" data-animate="fade-in">
     <div class="contact-bg-deco"></div>
     <div class="container">
-        <div class="section-header contact-desktop-only" data-reveal>
-            <span class="eyebrow-label">Get In Touch</span>
-            <h2 class="section-title">Contact <em>Us</em></h2>
-            <p class="section-subtitle">Ready to move? Get your free quote today — we're here 24/7.</p>
-        </div>
-
-        <!-- Mobile/medium: show a contact-page-style header -->
-        <div class="contact-mobile-only" data-reveal>
+        <div class="section-header" data-reveal>
             <span class="eyebrow-label">Get In Touch</span>
             <h2 class="section-title">Contact <em>Us</em></h2>
             <p class="section-subtitle">Ready to move? Get your free quote today — we're here 24/7.</p>
@@ -727,69 +720,46 @@
                 <div class="contact-socials" data-reveal data-reveal-delay="0.4">
                     <h4>Follow Us</h4>
                     <div class="footer-socials">
-                        <a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/mpanoservices" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/250791176705" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61569679978769" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            <span class="follow-label">Facebook</span>
+                        </a>
+                        <a href="https://www.instagram.com/mpanoservices" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                            <span class="follow-label">Instagram</span>
+                        </a>
+                        <a href="https://wa.me/250791176705" target="_blank" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            <span class="follow-label">WhatsApp</span>
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Contact Form (Netlify form detection: data-netlify="true" + name attribute) -->
-            <form class="contact-form" id="contact-form" name="contact" method="POST" action="" data-netlify="true" data-netlify-honeypot="bot-field" data-reveal data-reveal-delay="0.2">
-                <input type="hidden" name="form-name" value="contact">
-                <p class="hidden" style="position:absolute;left:-9999px"><label>Don’t fill this out: <input name="bot-field"></label></p>
-                <h3 class="contact-form-title contact-mobile-only">Get in Touch</h3>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="full-name">Full Name</label>
-                        <input type="text" id="full-name" name="full-name" placeholder="Your full name" required>
+            <!-- Quote + quick stats (replaces form on home page) -->
+            <div class="contact-quote-card" data-reveal data-reveal-delay="0.2">
+                <p class="contact-quote-text">
+                    Ready to move? <a class="contact-quote-link" href="contact.html">Get your free quote</a> today — we're here 24/7.
+                </p>
+                <div class="contact-quick-stats" aria-label="Quick stats">
+                    <div class="contact-quick-stat">
+                        <div class="contact-quick-num">50<span>+</span></div>
+                        <div class="contact-quick-label">Happy Clients</div>
                     </div>
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    <div class="contact-quick-stat">
+                        <div class="contact-quick-num">5</div>
+                        <div class="contact-quick-label">Provinces Covered</div>
                     </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" placeholder="+250 XXX XXX XXX">
-                    </div>
-                    <div class="form-group">
-                        <label for="company">Company Name</label>
-                        <input type="text" id="company" name="company" placeholder="Optional">
+                    <div class="contact-quick-stat">
+                        <div class="contact-quick-num">2<span>+</span></div>
+                        <div class="contact-quick-label">Years of Excellence</div>
                     </div>
                 </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="movingFrom">Moving From</label>
-                        <input type="text" id="movingFrom" name="movingFrom" placeholder="Pickup location" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="movingTo">Moving To</label>
-                        <input type="text" id="movingTo" name="movingTo" placeholder="Delivery location" required>
-                    </div>
-                </div>
-                <div class="form-group full">
-                    <label for="movingDate">Preferred Moving Date</label>
-                    <input type="date" id="movingDate" name="movingDate">
-                </div>
-                <div class="form-group full">
-                    <label for="message">Additional Message</label>
-                    <textarea id="message" name="message" rows="5" placeholder="Tell us more about your request..."></textarea>
-                </div>
-                <button type="submit" class="form-submit-btn">
-                    <span>Submit Enquiry</span>
-                    <i class="fas fa-paper-plane"></i>
-                </button>
-                <div class="form-success" id="form-success">
-                    <i class="fas fa-check-circle"></i>
-                    <strong>Message Sent!</strong> We'll get back to you within 24 hours.
-                </div>
-            </form>
+            </div>
         </div>
 
         <!-- Map -->
-        <div class="map-container contact-desktop-only" data-reveal>
+        <div class="map-container" data-reveal>
             <div class="map-header">
                 <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
             </div>
