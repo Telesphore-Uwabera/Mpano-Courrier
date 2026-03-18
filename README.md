@@ -1,4 +1,4 @@
-# Mpano Courier & Relocation Services
+# Mpano Courrier & Relocation Services
 
 Rwanda's premier moving and courier company — professional, reliable, and fully insured services across all provinces.
 
