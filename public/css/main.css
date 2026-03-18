@@ -1378,7 +1378,7 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 
 @media (max-width: 1024px) {
   /* SERVICES: continuous carousel (no horizontal gaps) */
-  #services .section-header { margin-bottom: 26px; }
+  #services .section-header { margin-bottom: 36px; }
   .services-carousel-viewport {
     max-width: 380px;
     margin-left: auto;
@@ -1405,20 +1405,20 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   #contact .contact-cta-text { font-size: 1.03rem; }
 
   /* Services: tighter one-card view on very small screens */
-  #services .section-header { margin-bottom: 22px; }
+  #services .section-header { margin-bottom: 44px; }
   .services-carousel-viewport {
     max-width: 320px;
     padding-left: 14px;
     padding-right: 14px;
   }
   .services-carousel-track { gap: 0; }
-  .services-carousel-track { animation: none !important; }
+  /* Keep continuous animation on small screens */
   .service-card { flex: 0 0 300px; margin-bottom: 18px; }
   .service-img-wrap { height: 180px; }
   .service-body { padding: 16px 16px; }
   .service-body h3 { font-size: 0.98rem; }
   .service-body p { font-size: 0.8rem; }
-  .services-controls { display: flex; }
+  .services-controls { display: none !important; }
 
   /* Prevent small rectangle text overflow (about chips + province chips) */
   .about-feature {
@@ -1820,7 +1820,9 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   .ticker { gap: 34px; font-size: 0.84rem; }
 
   /* Services carousel: better fit on phones */
+  #services .section-header { margin-bottom: 52px; }
   .services-carousel-track { gap: 0; }
+  .services-controls { display: none !important; }
   .service-card { flex: 0 0 320px; margin-bottom: 18px; }
   .service-img-wrap { height: 190px; }
 

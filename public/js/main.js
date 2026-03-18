@@ -549,7 +549,6 @@ function initAnimations() {
   initTestimonials();
   initContactForm();
   initGSAP();
-  initServicesManualControls();
   initMagneticBtns();
 }
 
@@ -562,7 +561,7 @@ function initServicesManualControls() {
   const nextBtn = document.getElementById('servicesNext');
   if (!track || !prevBtn || !nextBtn) return;
 
-  const mql = window.matchMedia('(max-width: 480px)');
+  const mql = window.matchMedia('(max-width: 768px)');
   const totalUnique = 6; // first set contains 6 unique services; second set is clones
 
   let index = 0;
