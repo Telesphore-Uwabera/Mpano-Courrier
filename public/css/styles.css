@@ -1282,19 +1282,25 @@ section.py-3 {
 }
 
 .footer-logo {
-  max-width: 150px;
-  margin: 0 auto 25px auto;
-  display: block;
-  transition: all 0.4s ease;
-  animation: float 6s ease-in-out infinite;
-  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+  /* Keep footer logo consistent with homepage (#footer .footer-logo from main.css) */
+  height: 56px;
+  width: 56px;
+  margin-bottom: 20px;
+  padding: 6px;
+  background: rgba(255,255,255,0.96) !important;
+  border: 1px solid rgba(0,0,0,0.10);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+  transition: transform var(--transition), filter var(--transition) !important;
   border-radius: 50%;
   overflow: hidden;
+  object-fit: contain;
+  filter: none !important;
+  animation: none !important;
 }
 
 .footer-logo:hover {
-  transform: scale(1.2) rotate(5deg);
-  filter: drop-shadow(0 12px 24px rgba(255,255,255,0.4));
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px var(--green));
 }
 
 .footer a {
