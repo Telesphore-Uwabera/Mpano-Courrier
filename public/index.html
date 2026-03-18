@@ -687,11 +687,19 @@
 <section id="contact" class="section contact-section" data-animate="fade-in">
     <div class="contact-bg-deco"></div>
     <div class="container">
-        <div class="section-header" data-reveal>
+        <div class="section-header contact-desktop-only" data-reveal>
             <span class="eyebrow-label">Get In Touch</span>
             <h2 class="section-title">Contact <em>Us</em></h2>
             <p class="section-subtitle">Ready to move? Get your free quote today — we're here 24/7.</p>
         </div>
+
+        <!-- Mobile/medium: show a contact-page-style header -->
+        <div class="contact-mobile-only" data-reveal>
+            <span class="eyebrow-label">Get In Touch</span>
+            <h2 class="section-title">Contact <em>Us</em></h2>
+            <p class="section-subtitle">Ready to move? Get your free quote today — we're here 24/7.</p>
+        </div>
+
         <div class="contact-grid">
             <!-- Info Cards -->
             <div class="contact-info">
@@ -730,6 +738,7 @@
             <form class="contact-form" id="contact-form" name="contact" method="POST" action="" data-netlify="true" data-netlify-honeypot="bot-field" data-reveal data-reveal-delay="0.2">
                 <input type="hidden" name="form-name" value="contact">
                 <p class="hidden" style="position:absolute;left:-9999px"><label>Don’t fill this out: <input name="bot-field"></label></p>
+                <h3 class="contact-form-title contact-mobile-only">Get in Touch</h3>
                 <div class="form-row">
                     <div class="form-group">
                         <label for="full-name">Full Name</label>
@@ -746,24 +755,30 @@
                         <input type="tel" id="phone" name="phone" placeholder="+250 XXX XXX XXX">
                     </div>
                     <div class="form-group">
-                        <label for="service">Service Needed</label>
-                        <select id="service" name="service">
-                            <option value="">Select a service</option>
-                            <option>National Relocation</option>
-                            <option>Local Moves</option>
-                            <option>Expert Packaging</option>
-                            <option>Pet Relocation</option>
-                            <option>Office Moves</option>
-                            <option>International Shipping</option>
-                        </select>
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company" placeholder="Optional">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="movingFrom">Moving From</label>
+                        <input type="text" id="movingFrom" name="movingFrom" placeholder="Pickup location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="movingTo">Moving To</label>
+                        <input type="text" id="movingTo" name="movingTo" placeholder="Delivery location" required>
                     </div>
                 </div>
                 <div class="form-group full">
-                    <label for="message">Tell Us More</label>
-                    <textarea id="message" name="message" rows="5" placeholder="Describe your moving needs, pickup and delivery locations, preferred dates..."></textarea>
+                    <label for="movingDate">Preferred Moving Date</label>
+                    <input type="date" id="movingDate" name="movingDate">
+                </div>
+                <div class="form-group full">
+                    <label for="message">Additional Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Tell us more about your request..."></textarea>
                 </div>
                 <button type="submit" class="form-submit-btn">
-                    <span>Send Message</span>
+                    <span>Submit Enquiry</span>
                     <i class="fas fa-paper-plane"></i>
                 </button>
                 <div class="form-success" id="form-success">
@@ -774,7 +789,7 @@
         </div>
 
         <!-- Map -->
-        <div class="map-container" data-reveal>
+        <div class="map-container contact-desktop-only" data-reveal>
             <div class="map-header">
                 <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
             </div>

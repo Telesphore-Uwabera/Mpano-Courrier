@@ -23,6 +23,16 @@ body.has-home-navbar {
   body.has-home-navbar { padding-top: 78px; }
 }
 
+/* Subpages: tighten spacing on small screens */
+@media (max-width: 768px) {
+  .container { padding-left: 18px !important; padding-right: 18px !important; }
+  .card .card-body { padding: 22px !important; }
+}
+@media (max-width: 480px) {
+  .container { padding-left: 14px !important; padding-right: 14px !important; }
+  .card .card-body { padding: 18px !important; }
+}
+
 /* Subpages: green fixed navbar (home page remains unchanged) */
 body.has-home-navbar #navbar {
   position: fixed;
@@ -51,8 +61,13 @@ body.has-home-navbar #navbar .nav-cta {
 body.has-home-navbar #navbar .nav-cta:hover {
   background: rgba(255,255,255,0.22) !important;
 }
-body.has-home-navbar #navbar .nav-hamburger span {
+/* Hamburger icon lines (updated markup uses `.burger-icon > span`) */
+body.has-home-navbar #navbar .nav-hamburger .burger-icon > span {
   background: rgba(255,255,255,0.92) !important;
+}
+/* "Menu" label should match home (white on subpages) */
+body.has-home-navbar #navbar .nav-hamburger::before {
+  color: rgba(255,255,255,0.92) !important;
 }
 
 /* Subpages: hamburger button styling (matches home but works on green nav) */
@@ -61,8 +76,7 @@ body.has-home-navbar #navbar .nav-hamburger {
   border: 1px solid rgba(255,255,255,0.22);
   background: rgba(0,0,0,0.12);
   backdrop-filter: blur(10px);
-  width: 46px;
-  height: 46px;
+  /* Let `main.css` control sizing/layout (Menu label + burger stack). */
   /* Hidden on desktop; enabled in the mobile breakpoint below. */
   display: none;
   align-items: center;
@@ -175,6 +189,13 @@ body.has-home-navbar .contact-info-bar {
   font-size: var(--icon-lg);
   line-height: 1;
   display: inline-block;
+}
+
+/* Contact page: prevent long emails/strings from overflowing cards */
+.contact-info-card p,
+.contact-info-card a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Medium icons in side-by-side feature rows */
