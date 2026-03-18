@@ -780,6 +780,38 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   animation-play-state: paused;
 }
 
+/* Manual controls for small screens (prev/next) */
+.services-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+.services-control-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.20);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+.services-control-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(0,200,83,0.18);
+  border-color: rgba(0,200,83,0.35);
+}
+
+.services-carousel-track.manual {
+  animation: none !important;
+  transition: transform 0.35s ease;
+}
+
 /* Touch devices: avoid pausing the carousel on incidental "hover" */
 @media (hover: none) and (pointer: coarse) {
   .services-carousel-viewport:hover .services-carousel-track {
@@ -1380,11 +1412,43 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
     padding-right: 14px;
   }
   .services-carousel-track { gap: 0; }
+  .services-carousel-track { animation: none !important; }
   .service-card { flex: 0 0 300px; margin-bottom: 18px; }
   .service-img-wrap { height: 180px; }
   .service-body { padding: 16px 16px; }
   .service-body h3 { font-size: 0.98rem; }
   .service-body p { font-size: 0.8rem; }
+  .services-controls { display: flex; }
+
+  /* Prevent small rectangle text overflow (about chips + province chips) */
+  .about-feature {
+    padding: 8px 4px;
+    font-size: 0.76rem;
+    min-height: 42px;
+    gap: 8px;
+  }
+  .about-feature .feature-icon-sm {
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+  }
+  .about-feature span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .provinces-chips .chip {
+    padding: 7px 8px;
+    font-size: 0.72rem;
+    min-height: 40px;
+    border-radius: 12px;
+  }
+  .provinces-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 
 /* Keep existing max-width 1024 contact form styling blocks (used by other pages). */

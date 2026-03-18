@@ -549,7 +549,76 @@ function initAnimations() {
   initTestimonials();
   initContactForm();
   initGSAP();
+  initServicesManualControls();
   initMagneticBtns();
+}
+
+/* ====================================
+   SERVICES: manual prev/next (small screens)
+===================================== */
+function initServicesManualControls() {
+  const track = document.getElementById('services-track');
+  const prevBtn = document.getElementById('servicesPrev');
+  const nextBtn = document.getElementById('servicesNext');
+  if (!track || !prevBtn || !nextBtn) return;
+
+  const mql = window.matchMedia('(max-width: 480px)');
+  const totalUnique = 6; // first set contains 6 unique services; second set is clones
+
+  let index = 0;
+  let step = 0;
+
+  const readStep = () => {
+    const firstCard = track.querySelectorAll('.service-card')[0];
+    if (!firstCard) return;
+    const rect = firstCard.getBoundingClientRect();
+    const gap = parseFloat(window.getComputedStyle(track).gap || '0') || 0;
+    step = rect.width + gap;
+  };
+
+  const render = () => {
+    if (!step) readStep();
+    track.classList.add('manual');
+    track.style.transform = `translateX(${-index * step}px)`;
+  };
+
+  const setMode = () => {
+    if (mql.matches) {
+      readStep();
+      render();
+      return;
+    }
+    index = 0;
+    track.classList.remove('manual');
+    track.style.transform = '';
+  };
+
+  prevBtn.addEventListener('click', () => {
+    if (!mql.matches) return;
+    index = (index - 1 + totalUnique) % totalUnique;
+    render();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (!mql.matches) return;
+    index = (index + 1) % totalUnique;
+    render();
+  });
+
+  if (typeof mql.addEventListener === 'function') {
+    mql.addEventListener('change', setMode);
+  } else {
+    // Safari fallback
+    mql.addListener(setMode);
+  }
+
+  window.addEventListener('resize', () => {
+    if (!mql.matches) return;
+    readStep();
+    render();
+  });
+
+  setMode();
 }
 
 // If page already loaded (no preloader ran), init directly

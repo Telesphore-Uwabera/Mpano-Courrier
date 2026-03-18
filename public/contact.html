@@ -30,7 +30,20 @@
                             <div id="successMessage" class="alert alert-success" style="display: none;"></div>
                             <div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
                             
-                            <form id="contactForm">
+                            <form
+                                id="contactForm"
+                                name="contact"
+                                method="POST"
+                                action="#"
+                                data-netlify="true"
+                                data-netlify-honeypot="bot-field"
+                            >
+                                <input type="hidden" name="form-name" value="contact">
+                                <p style="position:absolute;left:-9999px" aria-hidden="true">
+                                    <label>
+                                        Don’t fill this out: <input name="bot-field" />
+                                    </label>
+                                </p>
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
                                         <label for="name" class="form-label">Full Name *</label>
