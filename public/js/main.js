@@ -554,7 +554,7 @@ function initAnimations() {
 }
 
 /* ====================================
-   SERVICES: manual prev/next (small screens)
+   SERVICES: prev/next + auto-move
 ===================================== */
 function initServicesManualControls() {
   const track = document.getElementById('services-track');
@@ -562,8 +562,14 @@ function initServicesManualControls() {
   const nextBtn = document.getElementById('servicesNext');
   if (!track || !prevBtn || !nextBtn) return;
 
-  const mql = window.matchMedia('(max-width: 1024px)');
-  const totalUnique = 6; // first set contains 6 unique services; second set is clones
+  // Prevent double-binding if init runs more than once.
+  if (track.dataset.servicesCarouselInit === '1') return;
+  track.dataset.servicesCarouselInit = '1';
+
+  const cards = track.querySelectorAll('.service-card');
+  const totalCards = cards.length;
+  // Markup is duplicated (unique set + clones), so unique count is roughly half.
+  const totalUnique = totalCards >= 2 ? Math.floor(totalCards / 2) : totalCards;
 
   let index = 0;
   let step = 0;
@@ -582,43 +588,55 @@ function initServicesManualControls() {
     track.style.transform = `translateX(${-index * step}px)`;
   };
 
-  const setMode = () => {
-    if (mql.matches) {
-      readStep();
+  const safeModulo = (value, mod) => ((value % mod) + mod) % mod;
+
+  // Auto-advance so the section never looks "static".
+  let autoTimer = null;
+  const startAuto = () => {
+    if (autoTimer) return;
+    autoTimer = window.setInterval(() => {
+      index = safeModulo(index + 1, totalUnique || 1);
       render();
-      return;
-    }
-    index = 0;
-    track.classList.remove('manual');
-    track.style.transform = '';
+    }, 4500);
+  };
+  const stopAuto = () => {
+    if (!autoTimer) return;
+    window.clearInterval(autoTimer);
+    autoTimer = null;
   };
 
   prevBtn.addEventListener('click', () => {
-    if (!mql.matches) return;
-    index = (index - 1 + totalUnique) % totalUnique;
+    if (!totalUnique) return;
+    stopAuto();
+    index = safeModulo(index - 1, totalUnique);
     render();
+    startAuto();
   });
 
   nextBtn.addEventListener('click', () => {
-    if (!mql.matches) return;
-    index = (index + 1) % totalUnique;
+    if (!totalUnique) return;
+    stopAuto();
+    index = safeModulo(index + 1, totalUnique);
     render();
+    startAuto();
   });
 
-  if (typeof mql.addEventListener === 'function') {
-    mql.addEventListener('change', setMode);
-  } else {
-    // Safari fallback
-    mql.addListener(setMode);
+  // Pause auto-move while hovering the carousel (desktop).
+  const viewport = track.closest('.services-carousel-viewport');
+  if (viewport) {
+    viewport.addEventListener('mouseenter', stopAuto);
+    viewport.addEventListener('mouseleave', startAuto);
   }
 
+  // Initial position.
+  readStep();
+  render();
+  startAuto();
+
   window.addEventListener('resize', () => {
-    if (!mql.matches) return;
     readStep();
     render();
   });
-
-  setMode();
 }
 
 // If page already loaded (no preloader ran), init directly

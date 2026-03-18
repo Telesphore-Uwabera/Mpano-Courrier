@@ -782,7 +782,7 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 
 /* Manual controls for small screens (prev/next) */
 .services-controls {
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
