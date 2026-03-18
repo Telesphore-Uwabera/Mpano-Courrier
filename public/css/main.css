@@ -1385,13 +1385,14 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
     mask-image: none;
   }
   .services-carousel-viewport {
-    max-width: 380px;
+    max-width: 360px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 10px;
+    padding-right: 10px;
   }
-  .services-carousel-track { gap: 0; }
+  .services-carousel-track { gap: 0; animation: none !important; }
+  .services-controls { display: flex !important; }
   .service-card { flex: 0 0 340px; margin-bottom: 18px; }
   /* Make service text fit comfortably */
   .service-body { padding: 18px 18px; }
@@ -1413,19 +1414,19 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   #services .section-header { margin-bottom: 44px; }
   .services-carousel-viewport {
     max-width: 320px;
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-left: 10px;
+    padding-right: 10px;
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .services-carousel-track { gap: 0; }
+  .services-carousel-track { gap: 0; animation: none !important; }
   /* Keep continuous animation on small screens */
   .service-card { flex: 0 0 300px; margin-bottom: 18px; }
   .service-img-wrap { height: 180px; }
   .service-body { padding: 16px 16px; }
   .service-body h3 { font-size: 0.98rem; }
   .service-body p { font-size: 0.8rem; }
-  .services-controls { display: none !important; }
+  .services-controls { display: flex !important; }
 
   /* Prevent small rectangle text overflow (about chips + province chips) */
   .about-feature {
@@ -1828,8 +1829,9 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 
   /* Services carousel: better fit on phones */
   #services .section-header { margin-bottom: 52px; }
-  .services-carousel-track { gap: 0; }
-  .services-controls { display: none !important; }
+  .services-carousel-viewport { max-width: 340px; padding-left: 10px; padding-right: 10px; }
+  .services-carousel-track { gap: 0; animation: none !important; }
+  .services-controls { display: flex !important; }
   .service-card { flex: 0 0 320px; margin-bottom: 18px; }
   .service-img-wrap { height: 190px; }
 
