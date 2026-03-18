@@ -1379,6 +1379,11 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 @media (max-width: 1024px) {
   /* SERVICES: continuous carousel (no horizontal gaps) */
   #services .section-header { margin-bottom: 36px; }
+  /* Prevent fade-mask from hiding the carousel momentarily */
+  .services-carousel-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   .services-carousel-viewport {
     max-width: 380px;
     margin-left: auto;
@@ -1410,6 +1415,8 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
     max-width: 320px;
     padding-left: 14px;
     padding-right: 14px;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .services-carousel-track { gap: 0; }
   /* Keep continuous animation on small screens */
