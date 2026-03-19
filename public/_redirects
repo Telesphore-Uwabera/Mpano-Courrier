@@ -1,0 +1,8 @@
+/favicon.ico /images/logo.png 302
+
+# API routes -> Netlify Functions
+/api/* /.netlify/functions/:splat 200
+
+# Admin SPA-style route
+/admin/* /admin.html 200
+
