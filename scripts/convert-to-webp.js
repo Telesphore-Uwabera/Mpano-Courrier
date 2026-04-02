@@ -1,5 +1,7 @@
 /**
- * Converts all JPG and PNG images in public/images to WebP.
+ * Converts all JPG and PNG images in public/images to WebP (fixed quality).
+ * For recompressing JPEG/PNG and tuning WebP sizes, use: npm run optimize-images
+ *
  * Run: node scripts/convert-to-webp.js
  * Requires: npm install sharp
  */

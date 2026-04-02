@@ -7,7 +7,8 @@
     "dev": "netlify dev",
     "build": "echo 'No build step needed for static site'",
     "serve": "netlify serve",
-    "convert-webp": "node scripts/convert-to-webp.js"
+    "convert-webp": "node scripts/convert-to-webp.js",
+    "optimize-images": "node scripts/optimize-images.js"
   },
   "dependencies": {
     "axios": "^1.6.0",
