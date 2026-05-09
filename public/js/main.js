@@ -414,8 +414,14 @@ function initContactForm() {
 }
 
 /* ====================================
-   FOOTER YEAR + YEARS SINCE 2023
+   FOOTER YEAR + YEARS SINCE 2023 + FOOTER PLACEMENT
 ===================================== */
+// Move the footer to the very end of the body to prevent whitespace from injected scripts (e.g., Live Server)
+const footer = document.getElementById('footer');
+if (footer) {
+  document.body.appendChild(footer);
+}
+
 const yearEl = document.getElementById('footer-year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 

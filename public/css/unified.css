@@ -13,6 +13,13 @@ body {
   font-family: var(--font, 'Inter', sans-serif);
   color: var(--text, #1a2e44);
   background: var(--off-white, #f5f7f2);
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+}
+
+#footer {
+  margin-top: auto !important;
 }
 
 /* Ensure page content starts below the fixed home navbar (injected on subpages). */
@@ -257,7 +264,7 @@ a {
 
 /* Containers feel consistent with home */
 .container {
-  max-width: 1240px;
+  max-width: 100%;
 }
 
 /* Navbar (Bootstrap) tuned to home style */
