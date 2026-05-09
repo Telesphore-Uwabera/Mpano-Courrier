@@ -1045,7 +1045,7 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
 }
 .testimonial-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(to right, rgba(245,247,242,0.98) 0%, rgba(245,247,242,0.85) 100%);
+  background: linear-gradient(135deg, rgba(13,27,42,0.92) 0%, rgba(0,77,32,0.85) 100%);
 }
 .testimonials-content { position: relative; z-index: 1; }
 .testimonials-slider { display: flex; gap: 24px; overflow: hidden; position: relative; }
