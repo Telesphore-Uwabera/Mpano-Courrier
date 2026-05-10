@@ -153,13 +153,19 @@ body.has-home-navbar #navbar .nav-hamburger:hover {
 /* Subpages: unified hero/banner background (green-black @ ~50% opacity) */
 .mpano-page-hero {
   position: relative;
-  color: #fff;
+  color: #fff !important;
   background: linear-gradient(
     135deg,
     rgba(0, 77, 32, 0.50) 0%,
     rgba(13, 27, 42, 0.50) 100%
   );
   overflow: hidden;
+}
+.mpano-page-hero h1, 
+.mpano-page-hero h2, 
+.mpano-page-hero h3, 
+.mpano-page-hero p {
+  color: #fff !important;
 }
 .mpano-page-hero::before {
   content: '';
