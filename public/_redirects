@@ -1,4 +1,4 @@
-/favicon.ico /images/logo.png 302
+/favicon.ico /images/logo.webp 302
 
 # API routes -> Netlify Functions
 /api/* /.netlify/functions/:splat 200
