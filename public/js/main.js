@@ -9,16 +9,16 @@
    PRELOADER
 ===================================== */
 // Bot detection for Netlify screenshots and other crawlers.
-const isBot = /bot|googlebot|crawler|spider|robot|crawling|headless|Netlify/i.test(navigator.userAgent);
+const isBot = /Netlify|HeadlessChrome|Chrome-Lighthouse|Lighthouse|bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent);
 
 // Hide preloader ASAP on repeat visits or if it's a bot.
 (() => {
   const preloader = document.getElementById('preloader');
+  if (isBot) document.body.classList.add('is-bot');
   if (!preloader) return;
   try {
     if (isBot || sessionStorage.getItem('mpano_preloader_seen') === '1') {
       preloader.classList.add('hidden');
-      // On some browsers, we might need to remove it from DOM to ensure bot doesn't see it
       preloader.style.display = 'none';
     }
   } catch (_) {}
