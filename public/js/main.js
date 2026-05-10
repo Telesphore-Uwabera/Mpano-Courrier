@@ -8,13 +8,18 @@
 /* ====================================
    PRELOADER
 ===================================== */
-// Hide preloader ASAP on repeat visits (prevents "flash" during navigation).
+// Bot detection for Netlify screenshots and other crawlers.
+const isBot = /bot|googlebot|crawler|spider|robot|crawling|headless|Netlify/i.test(navigator.userAgent);
+
+// Hide preloader ASAP on repeat visits or if it's a bot.
 (() => {
   const preloader = document.getElementById('preloader');
   if (!preloader) return;
   try {
-    if (sessionStorage.getItem('mpano_preloader_seen') === '1') {
+    if (isBot || sessionStorage.getItem('mpano_preloader_seen') === '1') {
       preloader.classList.add('hidden');
+      // On some browsers, we might need to remove it from DOM to ensure bot doesn't see it
+      preloader.style.display = 'none';
     }
   } catch (_) {}
 })();
@@ -29,9 +34,10 @@ window.addEventListener('load', () => {
     alreadySeen = sessionStorage.getItem(storageKey) === '1';
   } catch (_) {}
 
-  // If we've already shown the splash in this tab session, skip it.
-  if (alreadySeen || !preloader) {
+  // If we've already shown the splash in this tab session, or if it's a bot, skip it.
+  if (isBot || alreadySeen || !preloader) {
     preloader?.classList.add('hidden');
+    if (preloader) preloader.style.display = 'none';
     document.body.classList.add('enable-hero-anim');
     document.querySelector('.hero-section')?.classList.add('loaded');
     initAnimations();
