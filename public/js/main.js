@@ -142,6 +142,23 @@ window.addEventListener('scroll', () => {
     navbar?.classList.remove('scrolled');
   }
 
+  // Hide navbar when reaching footer on large screens (1024px+)
+  if (window.innerWidth > 1024) {
+    const footerEl = document.getElementById('footer');
+    if (footerEl && navbar) {
+      const footerTop = footerEl.offsetTop;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      // If we are within 50px of the footer or past it, hide navbar
+      if (scrollBottom >= footerTop - 50) {
+        navbar.classList.add('nav-hidden');
+      } else {
+        navbar.classList.remove('nav-hidden');
+      }
+    }
+  } else {
+    navbar?.classList.remove('nav-hidden');
+  }
+
   // Active link highlight
   const sections = document.querySelectorAll('section[id], footer[id]');
   let current = '';

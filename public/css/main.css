@@ -119,7 +119,10 @@ body.cursor-hover #cursor-outline { width: 56px; height: 56px; border-color: rgb
 #navbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
   padding: 18px 0;
-  transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+  transition: background var(--transition), box-shadow var(--transition), padding var(--transition), transform var(--transition);
+}
+#navbar.nav-hidden {
+  transform: translateY(-100%);
 }
 #navbar.scrolled {
   background: rgba(255,255,255,0.97);
