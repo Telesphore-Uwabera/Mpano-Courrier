@@ -25,6 +25,28 @@
     <link rel="icon" type="image/webp" href="images/logo.webp">
     <title>Mpano Courier & Relocation Services | Rwanda's Premier Moving Company</title>
 
+    <!-- Inline bot/headless detection: hides preloader synchronously before render
+         so Netlify's screenshot bot and social crawlers see the real page content. -->
+    <script>
+    (function(){
+      var ua = navigator.userAgent || '';
+      var isHeadless =
+        /HeadlessChrome|Prerender|Netlify|Lighthouse|Chrome-Lighthouse|bot|googlebot|crawler|spider|robot|facebookexternalhit|Twitterbot|Slackbot|WhatsApp|Discordbot/i.test(ua) ||
+        navigator.webdriver === true ||
+        !window.chrome ||
+        !navigator.plugins || navigator.plugins.length === 0;
+      if (isHeadless) {
+        document.documentElement.classList.add('is-bot');
+        document.addEventListener('DOMContentLoaded', function() {
+          var p = document.getElementById('preloader');
+          if (p) { p.style.display = 'none'; p.style.opacity = '0'; p.style.visibility = 'hidden'; }
+          var h = document.querySelector('.hero-section');
+          if (h) h.classList.add('loaded');
+        });
+      }
+    })();
+    </script>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

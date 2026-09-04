@@ -86,9 +86,17 @@ i.fa-brands {
   background: var(--navy);
   display: flex; align-items: center; justify-content: center;
   transition: opacity 0.6s ease, visibility 0.6s ease;
+  /* CSS-only fallback: force-hide after 8s max so bots never get stuck on preloader */
+  animation: preloader-timeout 0.5s 8s ease forwards;
+}
+@keyframes preloader-timeout {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 #preloader.hidden,
-body.is-bot #preloader { opacity: 0; visibility: hidden; display: none !important; }
+body.is-bot #preloader,
+html.is-bot #preloader { opacity: 0; visibility: hidden; display: none !important; }
+/* Hero bg always visible — JS adds .loaded for the scale animation only */
+.hero-bg-image { transform: scale(1) !important; }
 .preloader-inner { text-align: center; }
 .preloader-logo { width: 100px; margin: 0 auto 24px; animation: pulse 1.2s ease-in-out infinite; border-radius: 50%; overflow: hidden; }
 .preloader-bar {

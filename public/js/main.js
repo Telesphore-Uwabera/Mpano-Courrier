@@ -9,7 +9,13 @@
    PRELOADER
 ===================================== */
 // Bot detection for Netlify screenshots and other crawlers.
-const isBot = /Netlify|HeadlessChrome|Chrome-Lighthouse|Lighthouse|bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent);
+// Netlify's screenshot bot uses headless Chrome — newer Chrome versions
+// drop "Headless" from the UA string, so we also check for missing common
+// interactive hints and the absence of a real screen/touch.
+const isBot = /Netlify|HeadlessChrome|Chrome-Lighthouse|Lighthouse|bot|googlebot|crawler|spider|robot|crawling|Prerender|facebookexternalhit|Twitterbot|Slackbot|WhatsApp|Discordbot/i.test(navigator.userAgent) ||
+  (typeof navigator !== 'undefined' && navigator.webdriver === true) ||
+  (typeof window !== 'undefined' && window.callPhantom !== undefined) ||
+  (typeof window !== 'undefined' && !window.chrome && /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor) && !navigator.plugins.length);
 
 // Hide preloader ASAP on repeat visits or if it's a bot.
 (() => {
