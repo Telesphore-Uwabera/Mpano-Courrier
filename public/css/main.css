@@ -1669,29 +1669,6 @@ body.enable-section-anim .section[data-animate="rain"] .container { position: re
   padding: 24px 32px; max-width: 100%; margin: 0 auto;
   font-size: 0.85rem; color: rgba(255,255,255,0.35); flex-wrap: wrap; gap: 10px;
 }
-.footer-bottom a { color: var(--green); }
-.footer-bottom a:hover { text-decoration: underline; }
-
-/* Dev credit link in a transparent rectangular green box */
-.footer-dev-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(0,122,51,0.45);
-  background: rgba(0,200,83,0.08);
-  color: var(--green-dark) !important;
-  text-decoration: none !important;
-  white-space: nowrap;
-  transition: background var(--transition), border-color var(--transition), transform var(--transition);
-}
-.footer-dev-link:hover {
-  background: rgba(0,200,83,0.16);
-  border-color: rgba(0,200,83,0.65);
-  transform: translateY(-2px);
-  text-decoration: none !important;
-}
 
 /* ---------- SCROLL TO TOP ---------- */
 #scroll-top {
