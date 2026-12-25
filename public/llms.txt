@@ -1,0 +1,18 @@
+# Mpano Courrier
+
+> Mpano Courrier is a courier, relocation and logistics company in Kigali, Rwanda, offering parcel delivery, corporate courier services, and home/office relocation across Kigali and other provinces.
+
+## Pages
+
+- [Home](https://mpanocourrier.rw/)
+- [services.html](https://mpanocourrier.rw/services.html)
+- [contact.html](https://mpanocourrier.rw/contact.html)
+- [faqs.html](https://mpanocourrier.rw/faqs.html)
+- [corporate.html](https://mpanocourrier.rw/corporate.html)
+- [provinces.html](https://mpanocourrier.rw/provinces.html)
+- [gasabo.html](https://mpanocourrier.rw/gasabo.html)
+- [kicukiro.html](https://mpanocourrier.rw/kicukiro.html)
+- [nyarugenge.html](https://mpanocourrier.rw/nyarugenge.html)
+- [terms.html](https://mpanocourrier.rw/terms.html)
+- [privacy-policy.html](https://mpanocourrier.rw/privacy-policy.html)
+- [cookies-policy.html](https://mpanocourrier.rw/cookies-policy.html)
